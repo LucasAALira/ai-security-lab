@@ -13,6 +13,7 @@
     "arte": "node scripts/arte.mjs",
     "arte:gerar": "node scripts/arte.mjs --sh > scripts/arte.sh && node scripts/arte.mjs --bat > scripts/arte.bat && chmod +x scripts/arte.sh",
     "typecheck": "tsc --noEmit",
+    "sca": "npm audit --audit-level=high && npm audit --omit=dev --audit-level=moderate",
     "test": "vitest run",
     "test:watch": "vitest",
     "build": "tsc --noEmit && vite build",

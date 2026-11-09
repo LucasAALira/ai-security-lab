@@ -475,7 +475,7 @@ Os três arquivos vêm da mesma fonte: `scripts/arte.mjs` guarda os desenhos e g
 | `public/materias/` | Páginas de redirecionamento: endereços antigos (`materias/x.html`) levam à matéria nova. |
 | `design/` | Arte original da marca, fora do site. |
 | `src/styles/` | `gothic.css` (tokens e componentes visuais) e `fonts.css` (fontes empacotadas). |
-| `docs/` | Notas de projeto, como [adicionar conteúdo](docs/COMO-ADICIONAR-CONTEUDO.md), a [identidade visual](docs/IDENTIDADE-VISUAL.md) e as [referências](docs/REFERENCIAS.md). |
+| `docs/` | Notas de projeto, como [adicionar conteúdo](docs/COMO-ADICIONAR-CONTEUDO.md), a [identidade visual](docs/IDENTIDADE-VISUAL.md), a [verificação de composição](docs/SCA.md) e as [referências](docs/REFERENCIAS.md). |
 
 <a id="conteudo-novo"></a>
 
