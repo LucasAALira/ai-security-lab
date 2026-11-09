@@ -14,7 +14,7 @@ O cavaleiro do topo da página é outra coisa: é desenho vetorial feito neste p
 
 ## Fontes
 
-As três famílias vêm empacotadas pelo [Fontsource](https://fontsource.org) e são publicadas em
+As cinco famílias vêm empacotadas pelo [Fontsource](https://fontsource.org) e são publicadas em
 `dist/assets` como arquivos `.woff2`. Todas estão sob a **SIL Open Font License 1.1**, que pede
 que o aviso de direito autoral e o texto da licença viajem junto com a fonte — por isso as
 licenças estão em `assets/fontes/`, servidas com o site.
@@ -24,7 +24,10 @@ licenças estão em `assets/fontes/`, servidas com o site.
 | Cinzel | Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel) | [OFL 1.1](fontes/cinzel-OFL.txt) |
 | Inter | Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) | [OFL 1.1](fontes/inter-OFL.txt) |
 | JetBrains Mono | Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono) | [OFL 1.1](fontes/jetbrains-mono-OFL.txt) |
+| Pixelify Sans | Copyright 2021 The Pixelify Sans Project Authors (https://github.com/eifetx/Pixelify-Sans) | [OFL 1.1](fontes/pixelify-sans-OFL.txt) |
+| Press Start 2P | Copyright 2012 The Press Start 2P Project Authors (cody@zone38.net) | [OFL 1.1](fontes/press-start-2p-OFL.txt) |
 
 A OFL não contamina o resto do projeto: ela vale para os arquivos de fonte, não para o código
-que os usa. O único cuidado é não vender a fonte sozinha e não usar os nomes reservados das
-famílias em uma versão modificada.
+que os usa. Os cuidados que restam são não vender a fonte sozinha e não usar o nome reservado
+de uma família numa versão modificada — a Press Start 2P declara "Press Start 2P" como nome
+reservado.

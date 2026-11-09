@@ -15,8 +15,8 @@ de terceiros — React, Radix, Motion —, então é esse o conteúdo que carreg
 | Vulnerabilidades conhecidas (todas) | **0** — nenhuma crítica, alta, média, baixa ou informativa |
 | Vulnerabilidades só em produção | **0** |
 | Pacotes depreciados | **0** |
-| Scripts de instalação (`preinstall`/`install`/`postinstall`) | **0** em 261 pacotes |
-| Origem dos pacotes | 261 de 261 em `registry.npmjs.org`, todos com hash de integridade |
+| Scripts de instalação (`preinstall`/`install`/`postinstall`) | **0** em 263 pacotes |
+| Origem dos pacotes | 263 de 263 em `registry.npmjs.org`, todos com hash de integridade |
 | Lockfile em sincronia com o `package.json` | Sim |
 | Licenças sem declaração | 0 |
 | Licença copyleft forte (GPL/AGPL) | Nenhuma |
@@ -26,9 +26,9 @@ que a licença delas exige, e a falta de um comando fixo para repetir a checagem
 
 ## Inventário
 
-261 pacotes no total: **97 de produção** (vão para o navegador) e **164 de desenvolvimento**
-(ficam na máquina de quem constrói o site). As 15 dependências diretas de produção puxam React
-19, Radix UI, Motion, React Router, Lucide, Sonner, Rive e as três famílias de fonte.
+263 pacotes no total: **99 de produção** (vão para o navegador) e **164 de desenvolvimento**
+(ficam na máquina de quem constrói o site). As 17 dependências diretas de produção puxam React
+19, Radix UI, Motion, React Router, Lucide, Sonner, Rive e as cinco famílias de fonte.
 
 ### Licenças
 
@@ -38,7 +38,7 @@ que a licença delas exige, e a falta de um comando fixo para repetir a checagem
 | Apache-2.0 | 6 | Permissiva, com cláusula de patente |
 | MPL-2.0 | 6 | Copyleft **de arquivo**, e só no `lightningcss` — ferramenta de build do Tailwind, que não vai para o navegador |
 | ISC | 4 | Permissiva |
-| OFL-1.1 | 3 | As fontes; exige atribuição (ver abaixo) |
+| OFL-1.1 | 5 | As fontes; exige atribuição (ver abaixo) |
 | MIT-0, BSD-2, BSD-3, BlueOak, CC0, 0BSD | 9 | Permissivas |
 
 Nada de GPL, AGPL ou licença proprietária. O MPL-2.0 é o único copyleft e fica do lado de fora
@@ -48,13 +48,15 @@ do que o visitante recebe.
 
 ### 1. Fontes sem atribuição · **corrigido**
 
-As três famílias (Cinzel, Inter e JetBrains Mono) estão sob **SIL Open Font License 1.1**, que
-pede que o aviso de direito autoral e o texto da licença sejam distribuídos junto com a fonte.
-Os arquivos `.woff2` iam para `dist/assets` sem nada disso.
+As cinco famílias (Cinzel, Inter, JetBrains Mono, Pixelify Sans e Press Start 2P) estão sob
+**SIL Open Font License 1.1**, que pede que o aviso de direito autoral e o texto da licença
+sejam distribuídos junto com a fonte. Os arquivos `.woff2` iam para `dist/assets` sem nada
+disso, e a Press Start 2P ainda declara nome reservado.
 
-Agora as licenças estão em `public/assets/fontes/` — publicadas com o site — e creditadas em
-`public/assets/CREDITS.md`. A OFL não alcança o código que usa a fonte; o cuidado que resta é
-não vender a fonte sozinha e não reaproveitar os nomes reservados em uma versão modificada.
+Agora as cinco licenças estão em `public/assets/fontes/` — publicadas com o site — e
+creditadas em `public/assets/CREDITS.md`. A OFL não alcança o código que usa a fonte; os
+cuidados que restam são não vender a fonte sozinha e não reaproveitar um nome reservado em uma
+versão modificada.
 
 ### 2. Nenhuma checagem automática · **parcialmente corrigido**
 
@@ -86,7 +88,7 @@ Vale registrar o que se procurou e não apareceu, porque é onde a cadeia de sup
 costuma quebrar — os quatro dossiês de cadeia de suprimentos do próprio site (XZ Utils, 3CX,
 SolarWinds e ua-parser-js) são exatamente isso:
 
-- **Script rodando na instalação.** Nenhum dos 261 pacotes tem `preinstall`, `install` ou
+- **Script rodando na instalação.** Nenhum dos 263 pacotes tem `preinstall`, `install` ou
   `postinstall`. Foi por aí que o `ua-parser-js` comprometido roubou credenciais em 2021.
 - **Pacote vindo de fora do registro.** Nada de `git+`, tarball por URL ou registro privado:
   tudo em `registry.npmjs.org`, com `integrity` em todas as entradas, então `npm ci` recusa
