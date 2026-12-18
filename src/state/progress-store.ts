@@ -1,5 +1,7 @@
 import {
   applyAction,
+  exportProgress,
+  parseBackup,
   emptyState,
   loadState,
   saveState,
@@ -10,9 +12,14 @@ import {
   type StudyState,
 } from '@/lib/progress'
 
-type StorageLike = Pick<Storage, 'getItem' | 'setItem'>
+type StorageLike = Pick<Storage, 'getItem' | 'setItem'> & Partial<Pick<Storage, 'removeItem'>>
+const UNDO = STORAGE_KEY + '.ultima-importacao'
 
 export interface ProgressStore {
+  importBackup(next: StudyState): boolean
+  undoImport(): boolean
+  forgetImport(): boolean
+  hasCopy(): boolean
   getState(): StudyState
   /** false quando o navegador recusou gravar (modo privado, cota cheia ou bloqueio). */
   getStorageOk(): boolean
@@ -50,7 +57,66 @@ export function createProgressStore(options: { storage: StorageLike | null; ctx:
     emit()
   }
 
+  function forgetImport() {
+    if (!storage) return false
+    try {
+      if (storage.removeItem) storage.removeItem(UNDO)
+      else storage.setItem(UNDO, '')
+      return !storage.getItem(UNDO)
+    } catch { return false }
+  }
+  function hasCopy() {
+    try { return Boolean(storage?.getItem(UNDO)) } catch { return false }
+  }
+
   return {
+    hasCopy,
+    forgetImport() {
+      const removed = forgetImport()
+      if (removed) emit()
+      return removed
+    },
+    importBackup(next) {
+      if (!storage) return false
+      try {
+        const previous = storage.getItem(UNDO)
+        const copy = exportProgress(state, now())
+        if (!parseBackup(copy).ok) return false
+        storage.setItem(UNDO, copy)
+        // setItem é atômico por chave. Se a segunda gravação falhar,
+        // restaure também a cópia da importação anterior.
+        let committed = false
+        try {
+          committed = storage.getItem(UNDO) === copy && saveState(storage, next)
+        } finally {
+          if (!committed) {
+            if (previous) storage.setItem(UNDO, previous)
+            else forgetImport()
+          }
+        }
+        if (!committed) return false
+      } catch { return false }
+      storageOk = true
+      state = next
+      emit()
+      return true
+    },
+    undoImport() {
+      if (!storage) return false
+      try {
+        const raw = storage.getItem(UNDO)
+        if (!raw) return false
+        const copy = parseBackup(raw)
+        // Apenas o envelope gerado aqui pode restaurar a cópia local.
+        if (!copy.ok || !copy.exportedAt || !JSON.parse(raw)?.state?.modules) return false
+        if (!saveState(storage, copy.state)) return false
+        state = copy.state
+      } catch { return false }
+      storageOk = true
+      forgetImport()
+      emit()
+      return true
+    },
     getState: () => state,
     getStorageOk: () => storageOk,
     subscribe(listener) {
@@ -79,6 +145,7 @@ export function createProgressStore(options: { storage: StorageLike | null; ctx:
     reload,
     handleStorageEvent(event) {
       if (event.key === STORAGE_KEY || event.key === null) reload()
+      if (event.key === UNDO) emit()
     },
   }
 }

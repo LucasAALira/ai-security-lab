@@ -14,7 +14,7 @@
 
 **Central de estudos de segurança de aplicações e de inteligência artificial para profissionais de AppSec, Security Champions e desenvolvedores.**
 
-![versão 2.6.0](https://img.shields.io/badge/vers%C3%A3o-2.6.0-ff3333?style=flat-square) ![2.342 testes](https://img.shields.io/badge/testes-2.342-dccb94?style=flat-square) ![português](https://img.shields.io/badge/idioma-portugu%C3%AAs-8a8f98?style=flat-square) ![funciona offline](https://img.shields.io/badge/offline-sim-8a8f98?style=flat-square) ![Android 7+](https://img.shields.io/badge/Android-7.0%2B-8a8f98?style=flat-square)
+![versão 2.7.0](https://img.shields.io/badge/vers%C3%A3o-2.7.0-ff3333?style=flat-square) ![português](https://img.shields.io/badge/idioma-portugu%C3%AAs-8a8f98?style=flat-square) ![funciona offline](https://img.shields.io/badge/offline-sim-8a8f98?style=flat-square) ![Android 7+](https://img.shields.io/badge/Android-7.0%2B-8a8f98?style=flat-square)
 
 Um site de aprendizado em português que reúne aulas, missões investigativas, desafios de código, casos reais e revisões de arquitetura. A proposta é conectar os conceitos de segurança Web, de APIs, Mobile, de IA e da cadeia de suprimentos às decisões do dia a dia das empresas. Funciona inteiro no navegador, sem conta e sem servidor. 🔌
 
@@ -614,3 +614,10 @@ Na página `#/arquiteto`, os novos projetos incluem DAS interativo, seis compone
 ### 🌲 Paisagens sonoras do santuário
 
 No player do santuário, escolha **Foco: fogueira + mar** ou ative uma paisagem: **Floresta**, **Montanha gelada**, **Montanha de lava / vulcão** e **Toca da aranha na floresta**. Cada ambiente tem volume próprio, usa síntese de áudio local sem arquivos de trilha e funciona offline. A escolha exige ativação, pausa ao ocultar a página e não reinicia sozinha. A música local importada continua independente.
+
+## Progresso e revisão offline
+
+- Em **Backup do progresso**, a importação guarda uma cópia neste navegador. Se faltar espaço, a troca é cancelada. Desfazer substitui também os estudos posteriores à importação. Exporte antes de restaurar ou limpar os dados do navegador.
+- Em **Revisão**, consulte as questões de hoje, as pendentes ou o histórico de erros. Somente o primeiro acerto de uma questão no módulo ou no caderno rende o XP da questão. As recompensas da sessão com vidas seguem separadas.
+- Os intervalos são de 1, 3 e 7 dias após cada acerto, no calendário local. Erros reiniciam o ciclo. A fila inclui atrasos e questões de backups antigos já resolvidas sem data.
+- Em **Explorar**, combine o filtro de progresso com os demais. A URL preserva a seleção. Aulas contam leitura, submódulos incluem a prática obrigatória e projetos de arquitetura exigem avaliação e ADR.

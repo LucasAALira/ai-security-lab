@@ -1,3 +1,4 @@
+import { Notebook } from '@/components/study/Notebook'
 import { Check, Heart, RotateCw, X } from 'lucide-react'
 import { motion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
@@ -29,6 +30,11 @@ export function ReviewPage() {
   const [missed, setMissed] = useState<number[]>([])
   const [leaving, setLeaving] = useState(false)
 
+  function openNotebook() {
+    setSession(null)
+    requestAnimationFrame(() => document.getElementById('notebook')?.focus())
+  }
+
   function start() {
     setSession(startReview(buildReview(state)))
     setEvents([])
@@ -40,6 +46,7 @@ export function ReviewPage() {
   if (session.status === 'won') {
     return (
       <Result
+        onNotebook={openNotebook}
         won
         session={session}
         events={events}
@@ -47,7 +54,7 @@ export function ReviewPage() {
       />
     )
   }
-  if (session.status === 'lost') return <Result session={session} events={[]} missedModules={missed} onAgain={start} />
+  if (session.status === 'lost') return <Result onNotebook={openNotebook} session={session} events={[]} missedModules={missed} onAgain={start} />
 
   return (
     <Playing
@@ -60,7 +67,7 @@ export function ReviewPage() {
         const next = answerReview(session, correct)
         if (!correct) setMissed((list) => (list.includes(moduleIndex) ? list : [...list, moduleIndex]))
         setSession(next)
-        // Só o fim vitorioso rende moedas e conta como dia de estudo; a derrota não registra nada.
+        // Só o fim vitorioso rende moedas e conta como dia de estudo; as tentativas já estão no caderno.
         if (next.status === 'won') setEvents(dispatch({ type: 'review', total: next.total, lost: next.lost }).events)
       }}
     />
@@ -101,6 +108,7 @@ function Intro({ canReview, reviewsToday, onStart }: { canReview: boolean; revie
           </Link>
         </p>
       )}
+      <Notebook />
     </div>
   )
 }
@@ -133,15 +141,19 @@ interface PlayingProps {
 }
 
 function Playing({ session, leaving, onLeavingChange, onExit, onAnswer }: PlayingProps) {
+  const { dispatch } = useProgress()
   const item = currentItem(session)!
   const q = modules[item.module].questions[item.question]
   const [chosen, setChosen] = useState('')
   const [checked, setChecked] = useState<Checked | null>(null)
   const next = useRef<HTMLButtonElement>(null)
+  const title = useRef<HTMLHeadingElement>(null)
+  useEffect(() => { title.current?.focus() }, [])
 
   function check() {
     if (chosen === '' || checked) return
     const n = Number(chosen)
+    dispatch({ type: 'recall', module: item.module, index: item.question, correct: n === q.correct })
     setChecked({ correct: n === q.correct, chosen: n })
   }
 
@@ -175,7 +187,7 @@ function Playing({ session, leaving, onLeavingChange, onExit, onAnswer }: Playin
       <div className="text-[10px] font-semibold tracking-[0.2em] text-primary">
         {modules[item.module].number} · {modules[item.module].title.toUpperCase()}
       </div>
-      <h1 className="my-3 text-xl leading-snug font-semibold sm:text-2xl">{q.title}</h1>
+      <h1 ref={title} tabIndex={-1} className="my-3 text-xl leading-snug font-semibold sm:text-2xl">{q.title}</h1>
 
       <form
         onSubmit={(e) => {
@@ -252,10 +264,11 @@ interface ResultProps {
   session: ReviewSession
   events: ProgressEvent[]
   missedModules?: number[]
+  onNotebook: () => void
   onAgain: () => void
 }
 
-function Result({ won = false, session, events, missedModules = [], onAgain }: ResultProps) {
+function Result({ onNotebook, won = false, session, events, missedModules = [], onAgain }: ResultProps) {
   const lines = eventsToText(events)
   return (
     <div className="mx-auto max-w-xl py-12 text-center md:py-20">
@@ -292,6 +305,7 @@ function Result({ won = false, session, events, missedModules = [], onAgain }: R
         </ul>
       ) : null}
       <div className="mt-6 flex flex-wrap justify-center gap-3">
+        <Button onClick={onNotebook}>Abrir caderno</Button>
         <Button onClick={onAgain}>{won ? 'Outra sessão' : 'Tentar de novo'}</Button>
         <Button asChild variant="outline">
           <Link to="/">Voltar ao início</Link>
