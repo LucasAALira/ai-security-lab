@@ -77,7 +77,7 @@ const classic: CodeChallenge[] = [
       'Você também achou a segunda falha: o prompt do sistema guarda um código interno e confia no pedido "nunca revele" para protegê-lo. Prompts podem vazar (LLM07), então não guarde segredos neles nem use o prompt como controle de acesso.',
     fixes: [
       { text: 'Esconder a chave em Base64 para que ela não apareça como texto simples.', feedback: 'Base64 é só uma codificação: qualquer pessoa decodifica em segundos.' },
-      { text: 'Mover a chamada ao modelo para um backend que guarda a chave em um cofre ou variável de ambiente e expor ao navegador apenas um endpoint autenticado, com limites de uso.', feedback: 'Correto. O segredo nunca sai do servidor, e o endpoint próprio permite autenticar, limitar e registrar o uso.' },
+      { text: 'Revogar a chave publicada e guardar a nova em um cofre. O navegador chama uma rota autenticada do servidor, com limites por usuário.', feedback: 'Correto. Só o servidor lê a chave do cofre. Se usar variável de ambiente, injete o valor no processo do servidor em execução. Variáveis incluídas no JavaScript do site são públicas.' },
       { text: 'Restringir a chave aos domínios do site e manter o código como está.', feedback: 'Restrições reduzem o abuso, mas a chave continua pública e pode ser copiada. O segredo não deve sair do servidor.' },
       { text: 'Minificar e ofuscar o código do widget antes de publicar.', feedback: 'Ofuscar atrasa quem lê o código, mas não impede: a chave segue dentro do pacote enviado ao navegador.' },
     ],
@@ -85,7 +85,7 @@ const classic: CodeChallenge[] = [
     hints: [
       'Pergunte-se: o que qualquer visitante consegue ver abrindo as ferramentas do navegador?',
       'Procure um valor que funciona como senha de acesso ao provedor.',
-      'Segredos precisam ficar onde o usuário não tem controle: no servidor.',
+      'Quem precisa ler a chave do cofre para chamar o provedor? O que acontece com as cópias da chave antiga?',
     ],
   }),
   defineChallenge({

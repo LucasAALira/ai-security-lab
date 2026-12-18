@@ -32,7 +32,7 @@ export const reverseChallenges: CodeChallenge[] = [
     fixes: [
       { text: 'Mover a chave para o código Java em vez do XML de recursos.', feedback: 'O código também é empacotado e volta legível na decompilação. Mudar de arquivo não muda a fronteira: continua no aparelho de quem usa.' },
       { text: 'Guardar a chave cifrada e decifrá-la em tempo de execução, com a senha no código.', feedback: 'A senha precisa estar no pacote para decifrar, então os dois valores viajam juntos. Isso acrescenta trabalho a quem analisa, não proteção.' },
-      { text: 'Tirar a chave do aplicativo: o aparelho chama uma rota do backend da Vértice, e só o backend guarda a credencial, confirma quem está pedindo e limita o envio.', feedback: 'Correto. O segredo fica onde você controla o acesso, com autenticação do usuário, limite por conta e registro de uso. O aplicativo passa a não ter nada que valha extrair.' },
+      { text: 'Revogar a chave do pacote e guardar a nova no cofre de segredos da Vértice. O aplicativo chama uma rota autenticada que limita os envios.', feedback: 'Correto. Apenas o serviço de SMS lê a chave no cofre. Ele valida a sessão, limita os envios por conta e registra o resultado sem gravar a chave.' },
       { text: 'Girar a chave a cada versão publicada do aplicativo.', feedback: 'Reduz a janela, mas cada versão publicada continua carregando uma chave válida enquanto estiver instalada — e versões antigas continuam em uso por muito tempo.' },
     ],
     fix: 2,
@@ -94,7 +94,7 @@ export const reverseChallenges: CodeChallenge[] = [
     fixes: [
       { text: 'Renomear a variável para algo sem o prefixo `VITE_`.', feedback: 'O prefixo só controla a exposição automática. Aqui o valor é injetado explicitamente em `define`: ele entra no pacote com qualquer nome.' },
       { text: 'Manter a chave no bundle e restringir o acesso ao painel por login.', feedback: 'O bundle é baixado antes do login, e a chave funciona fora do painel. O login protege a tela, não o arquivo JavaScript.' },
-      { text: 'Desligar o source map em produção e tirar a chave do cliente: o painel chama rotas do próprio backend, que guarda a credencial e autoriza por usuário.', feedback: 'Correto. Sem segredo no pacote não há o que extrair, e a autorização passa a ser por usuário, não por uma chave única e ampla.' },
+      { text: 'Desligar o source map público, revogar a chave e salvar a nova no cofre do servidor. O painel chama uma API que autoriza cada usuário.', feedback: 'Correto. A API lê a chave no cofre e verifica as permissões do usuário. Uma variável VITE_ usada no código do painel acabaria no JavaScript enviado ao navegador.' },
       { text: 'Publicar o source map em um caminho difícil de adivinhar.', feedback: 'O próprio bundle aponta para o mapa no comentário final, e o caminho aparece nas ferramentas do navegador. Obscuridade não é controle.' },
     ],
     fix: 2,
@@ -111,7 +111,7 @@ export const reverseChallenges: CodeChallenge[] = [
       '  },',
       '})',
       '',
-      '// A chave de serviço ficou só no backend, usada em /api/dados/*, com autorização por usuário.',
+      '// O servidor lê a nova chave no cofre e autoriza cada usuário em /api/dados/*.',
     ],
     validation:
       'Gere o pacote e procure no diretório publicado pelo valor da chave e por arquivos `.map`: nenhum resultado. Em produção, peça o endereço do mapa e confirme que a resposta é 404. Acrescente essa verificação ao pipeline, com falha na publicação.',

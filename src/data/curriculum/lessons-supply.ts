@@ -247,7 +247,7 @@ export const supplyLessons: Record<string, Lesson> = {
     validation: 'Rode a varredura no histórico completo do repositório. Para cada achado, confira se o segredo foi revogado. Tente commitar um segredo de teste: o gancho ou o bloqueio deve impedir.',
     review: [
       { front: 'Remover um segredo do arquivo resolve o vazamento?', back: 'Não. Ele continua no histórico e com quem clonou; é preciso revogar e trocar.' },
-      { front: 'Qual o passo principal diante de um segredo vazado?', back: 'Revogar e trocar o segredo.' },
+      { front: 'Qual o passo principal diante de um segredo vazado?', back: 'Revogue o segredo no provedor e verifique o uso desde a exposição. Guarde o substituto em um cofre de segredos com acesso restrito ao serviço.' },
     ],
     refs: [{ framework: 'cwe', id: 'CWE-798' }],
   },

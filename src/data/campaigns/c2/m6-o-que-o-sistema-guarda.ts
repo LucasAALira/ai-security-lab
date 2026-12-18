@@ -84,7 +84,7 @@ export const oQueOSistemaGuarda: MissionContent = {
       title: 'A chave do fornecedor no navegador',
       prompt: 'Veja o código do widget e identifique o problema com a chave.',
       challenge: 'chave-no-navegador',
-      explain: 'Qualquer coisa que chega ao navegador pode ser lida por quem o usa. Uma chave com permissão de gastar no fornecedor, nesse código, é pública. A correção é fazer as chamadas ao fornecedor a partir do servidor, com limites por usuário.',
+      explain: 'Qualquer coisa que chega ao navegador pode ser lida por quem o usa. Uma chave com permissão de gastar no fornecedor, nesse código, é pública. Revogue a chave publicada. Guarde a nova em um cofre de segredos e permita que só o servidor a leia para chamar o fornecedor, com limites por usuário.',
     },
     {
       id: 'prompt',
