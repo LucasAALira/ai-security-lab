@@ -1,10 +1,9 @@
 import { Check, Lock } from 'lucide-react'
-import { KnightArt, KNIGHT_VIEWBOX } from '@/components/gothic/KnightArt'
+import { HeroArt } from '@/components/hero/HeroArt'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { Card } from '@/components/ui/card'
 import { PathChooser } from '@/components/hero/PathChooser'
-import { heroOf } from '@/lib/hero'
-import type { HeroId } from '@/lib/hero'
+import { heroOf, trajeOf } from '@/lib/hero'
 import { GEAR, knightGear } from '@/lib/knight'
 import { cn } from '@/lib/utils'
 import { useProgress } from '@/state/ProgressProvider'
@@ -23,33 +22,29 @@ export function KnightArmor() {
         id="armadura-titulo"
         level="h2"
         title="A armadura do cavaleiro"
-        description="A figura ao lado da fogueira, na página inicial, é você. Começa descalço, de faca na mão, e veste cada peça com o estudo e com o que compra aqui."
+        description="O retrato mostra seu traje atual. Conquiste as peças da armadura com XP e compras na loja."
         aside={`${cavaleiro.completo}/${cavaleiro.total} peças`}
       />
       <div className="mt-4 grid gap-4 md:grid-cols-[220px_1fr]">
-        <Card className="items-center justify-center gap-2 border-tint-line bg-[linear-gradient(135deg,var(--tint-strong),var(--card))] p-5">
-          <svg
-            viewBox={`0 0 ${KNIGHT_VIEWBOX.width} ${KNIGHT_VIEWBOX.height}`}
-            width="150"
-            height="250"
-            role="img"
-            aria-label={`${classe.nome} ${cavaleiro.titulo}, de perfil e em guarda, com ${cavaleiro.completo} de ${cavaleiro.total} peças de equipamento.`}
-            className="max-w-full text-[var(--foreground)]"
-          >
-            <KnightArt gear={cavaleiro} hero={classe.id as HeroId} pose="guarda" />
-          </svg>
+        <Card className="forge-portrait items-center justify-center gap-3 p-5">
+          <HeroArt heroi={classe} traje={trajeOf(state)} altura={248} respira
+            alt={`${classe.nome} ${cavaleiro.titulo}, de perfil e em guarda, com ${cavaleiro.completo} de ${cavaleiro.total} peças de equipamento.`} />
           <p className="gx-inscription text-center">
             {classe.nome} · {cavaleiro.titulo}
           </p>
+          <div className="flex w-full max-w-48 gap-1" aria-hidden="true">
+            {GEAR.map((gear, i) => <span key={gear.id} className={i < cavaleiro.completo ? 'h-2 flex-1 bg-primary' : 'h-2 flex-1 bg-white/20'} />)}
+          </div>
+          <p className="text-sm font-semibold text-white">{cavaleiro.completo} de {cavaleiro.total} peças</p>
         </Card>
         <Card className="gap-0 p-0">
-          <ul className="m-0 list-none divide-y divide-border p-0">
+          <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap-px bg-border p-0">
             {GEAR.map((peca) => {
               const tem = cavaleiro.tem(peca.id) || (peca.id === 'faca' && cavaleiro.tem('espada'))
               // A faca não tem marco nem compra: é com o que se começa.
               const comoObter = peca.xp !== undefined ? `${peca.xp} XP acumulados` : (peca.compra?.como ?? 'Você já começa com ela')
               return (
-                <li key={peca.id} className="flex min-w-0 items-start gap-3 p-4">
+                <li key={peca.id} className="flex min-w-0 items-start gap-3 bg-card p-4">
                   {tem ? (
                     <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
                   ) : (

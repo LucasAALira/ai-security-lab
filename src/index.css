@@ -582,22 +582,57 @@
 .niche-remove:hover { color:var(--heading); border-color:var(--primary); }
 @media (pointer:coarse) { .niche-remove { min-width:44px; min-height:44px; } }
 
-/* Pedestal holográfico: projetor, feixe e anéis em linhas de 1 px na cor do nível; a peça flutua. */
-.relic-art { position:relative; display:inline-grid; place-items:center; width:100px; height:110px; flex-shrink:0; }
-.relic-pedestal { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
-.relic-pedestal .relic-beam { fill:color-mix(in oklab,var(--tier,var(--primary)) 10%,transparent); }
-.relic-pedestal .relic-line { fill:none; stroke:color-mix(in oklab,var(--tier,var(--primary)) 45%,transparent); stroke-width:1; vector-effect:non-scaling-stroke; }
-.relic-pedestal .relic-ring { fill:none; stroke:var(--tier,var(--primary)); stroke-width:1; vector-effect:non-scaling-stroke; }
-.relic-pedestal .relic-ring.is-far { stroke-opacity:.35; stroke-dasharray:3 3; }
-.relic-pedestal .relic-ring.is-soft { stroke-opacity:.25; }
-.relic-pedestal .relic-base { fill:color-mix(in oklab,var(--card) 80%,black); stroke:var(--line-strong); stroke-width:1; vector-effect:non-scaling-stroke; }
-.relic-symbol { position:relative; width:90%; height:90%; margin-top:-26%; object-fit:contain; filter:drop-shadow(0 0 8px color-mix(in oklab,var(--tier,var(--primary)) 45%,transparent)) drop-shadow(0 6px 6px #000); }
+/* Vitrines da forja */
+.forge-portrait, .forge-theme, .forge-award, .relic-card-art {
+  --light: var(--primary);
+  background:
+    radial-gradient(ellipse at 50% 55%, color-mix(in oklab,var(--light) 22%,transparent), transparent 72%),
+    linear-gradient(#08081166,#080810e0), url('/assets/cursemark/ruinas-faixa.png') center/cover;
+  box-shadow: inset 0 0 0 3px #100f12, inset 0 0 0 4px color-mix(in oklab,var(--light) 55%,#201719);
+}
+.forge-award {
+  --light: var(--tier);
+  display: grid;
+  place-items: center;
+  width: calc(100% + 2rem);
+  padding-block: 10px;
+  border-bottom: 1px solid var(--tier-line);
+}
+.is-locked .forge-award { --light: #807c78; filter: saturate(.55); }
+button.gx-btn.gx-denied:disabled { opacity: 1; }
+.forge-portrait .hero-art {
+  height: clamp(190px,32vh,260px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 4px #07060a);
+}
+.forge-theme {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 1rem;
+  align-items: center;
+  min-height: 150px;
+  padding: 1.25rem;
+  background-color: var(--background);
+  color: var(--primary);
+  background-blend-mode: normal, normal, luminosity;
+}
+.forge-theme img {
+  width: 100%;
+  max-width: 100px;
+  justify-self: center;
+  filter: drop-shadow(0 4px 0 #080512) drop-shadow(0 0 12px color-mix(in oklab,var(--primary) 38%,transparent));
+}
+.relic-art { position:relative; display:inline-grid; place-items:center; width:112px; height:124px; flex-shrink:0; }
+.relic-pedestal { position:absolute; bottom:0; width:84%; color:var(--tier,var(--primary)); }
+.relic-symbol { position:relative; width:82%; height:78%; margin-top:-18%; object-fit:contain; filter:drop-shadow(0 4px 0 #0c0912) drop-shadow(0 0 10px color-mix(in oklab,var(--tier,var(--primary)) 26%,transparent)); }
 @media (prefers-reduced-motion:no-preference) { .relic-symbol { animation:relic-float 4.5s ease-in-out infinite alternate; } }
 @keyframes relic-float { from { transform:translateY(2px); } to { transform:translateY(-3px); } }
 
 .relic-card { display:flex; flex-direction:column; overflow:hidden; border:1px solid var(--line); background:var(--glass);  transition:border-color .2s, box-shadow .2s; }
 .relic-card:hover { border-color:color-mix(in oklab,var(--tier) 70%,transparent); box-shadow:0 0 24px -10px var(--tier); }
-.relic-card-art { display:flex; align-items:center; justify-content:center; min-height:170px; background:radial-gradient(ellipse 60% 50% at 50% 70%,var(--tier-soft),transparent 75%),repeating-linear-gradient(180deg,color-mix(in oklab,var(--foreground) 2.5%,transparent) 0 1px,transparent 1px 4px); border-bottom:1px solid var(--line); }
+.relic-card-art { --light:var(--tier); display:grid; place-items:center; min-height:170px; border-bottom:1px solid var(--line); }
 .relic-shop-banner { background:radial-gradient(ellipse at 0 50%,var(--tint-strong),transparent 80%),var(--glass-strong); }
 @media (max-width:767px) { .trophy-niche, .relic-card { -webkit-backdrop-filter:none; backdrop-filter:none; background-color:var(--glass-strong); } }
 @media (prefers-reduced-motion:reduce) { .relic-card { transition:none; } }

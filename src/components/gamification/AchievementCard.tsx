@@ -55,19 +55,20 @@ export function AchievementCard({ medal, onOpen }: Props) {
         type="button"
         onClick={() => onOpen(medal)}
         className={cn(
-          `tier-${medal.tier} gx-niche gx-candle flex h-full w-full flex-col items-center px-4 pt-6 pb-4 text-center`,
+          `tier-${medal.tier} gx-niche gx-candle flex h-full w-full flex-col items-center overflow-hidden px-4 pb-4 text-center`,
           !medal.unlocked && 'is-locked',
         )}
       >
-        <MedalBadge icon={medal.icon} tier={medal.tier} locked={!medal.unlocked} hidden={medal.masked} className="size-[72px]" />
-        <span className="mt-3 flex flex-wrap items-center justify-center gap-x-2 text-[11px] text-muted-foreground">
+        <span className="forge-award">
+          <MedalBadge icon={medal.icon} tier={medal.tier} locked={!medal.unlocked} hidden={medal.masked} className="size-24" />
+        </span>
+        <span className="mt-3 flex flex-wrap items-center justify-center gap-x-2 text-xs text-muted-foreground">
           <Status medal={medal} />
-          <span aria-hidden="true">·</span>
-          <span>{medal.masked ? 'Secreta' : categoryNames[medal.category]}</span>
+          {!medal.masked && <><span aria-hidden="true">·</span><span>{categoryNames[medal.category]}</span></>}
         </span>
         <strong className={cn('mt-1.5 block font-display text-[15px] leading-snug font-semibold', !medal.unlocked && 'text-foreground/85')}>{medal.name}</strong>
-        <span className="mt-1 line-clamp-3 block text-[12.5px] leading-relaxed text-muted-foreground">{medal.desc}</span>
-        <span className="mt-auto w-full pt-3 text-[11.5px]">
+        <span className="mt-1 line-clamp-3 block text-[13px] leading-relaxed text-muted-foreground">{medal.desc}</span>
+        <span className="mt-auto w-full pt-3 text-xs">
           {medal.unlocked ? (
             <span className="block">
               <Rarity tier={medal.tier} /> · <span className="text-primary">{medal.date ? `obtida em ${formatDay(medal.date)}` : 'obtida'}</span> · +{medal.xp} XP

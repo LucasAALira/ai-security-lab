@@ -4,7 +4,7 @@ import { Coins, Crown, Gem, Plus, Check, X, ArrowRight } from 'lucide-react'
 import { useProgress } from '@/state/ProgressProvider'
 import { RELICS, ROOMS, DISPLAY_LIMIT, relicPrice, roomOwned, roomPrice } from '@/lib/progress'
 import { BuyButton } from '@/components/shop/BuyButton'
-import { HoloPedestal, RelicArt } from '@/components/gamification/RelicArt'
+import { StonePedestal, RelicArt } from '@/components/gamification/RelicArt'
 import { MedalBadge } from '@/components/gamification/MedalBadge'
 import { AchievementDialog } from '@/components/gamification/AchievementDialog'
 import { Button } from '@/components/ui/button'
@@ -43,7 +43,7 @@ export function TrophyRoomPage() {
           return <div className="trophy-niche" key={i}>
             {relic || achievement ? <>
               <button className="niche-inspect" onClick={() => relic ? setSelected(relic) : setMedal(achievement!)}>
-                {relic ? <RelicArt icon={relic.icon} tier={relic.tier} className="!h-32 !w-28" /> : <span aria-hidden="true" className={`relic-art !h-32 !w-28 tier-${achievement!.tier}`}><HoloPedestal /><MedalBadge icon={achievement!.icon} tier={achievement!.tier} className="relic-symbol !size-16" /></span>}
+                {relic ? <RelicArt icon={relic.icon} tier={relic.tier} className="!h-32 !w-28" /> : <span aria-hidden="true" className={`relic-art !h-32 !w-28 tier-${achievement!.tier}`}><StonePedestal /><MedalBadge icon={achievement!.icon} tier={achievement!.tier} className="relic-symbol !size-16" /></span>}
                 <span className="mt-4 block text-sm">{relic?.name ?? achievement?.name}</span>
                 <span className="mt-1 block font-mono text-[10px] tracking-widest text-muted-foreground uppercase">{relic ? 'Relíquia' : 'Conquista'}<span className="sr-only">: ver detalhes</span></span>
               </button>
@@ -65,8 +65,8 @@ export function TrophyRoomPage() {
       {tab==='relics' ? <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{RELICS.map(r=>{
         const has=state.shop.relics.includes(r.id), shown=display.includes(r.id)
         return <article key={r.id} className={`relic-card tier-${r.tier}`}>
-          <button onClick={()=>setSelected(r)} className="w-full text-left"><div className="relic-card-art"><RelicArt icon={r.icon} tier={r.tier}/></div><div className="px-4 pt-4"><p className="text-[10px] uppercase tracking-widest text-tier">{r.area}</p><h3 className="mt-2 text-[15px]">{r.name}</h3><p className="mt-2 text-xs leading-relaxed text-muted-foreground">{r.lore}</p></div></button>
-          <div className="mt-auto flex items-center justify-between gap-2 p-4"><span className="font-mono text-xs text-muted-foreground">{has?'Na coleção':`${relicPrice(state, r.id, r.price)} moedas`}</span>{has?<Button size="sm" variant="outline" disabled={!shown && display.length>=DISPLAY_LIMIT} onClick={()=>toggle(r.id)}>{shown?'Retirar':'Expor'}</Button>:<BuyButton price={relicPrice(state, r.id, r.price)} balance={derived.balance} onBuy={()=>setSelected(r)}>Adquirir</BuyButton>}</div>
+          <button onClick={()=>setSelected(r)} className="w-full text-left"><div className="relic-card-art"><RelicArt icon={r.icon} tier={r.tier}/></div><div className="px-4 pt-4"><p className="text-xs font-semibold uppercase tracking-wide text-tier">{r.area}</p><h3 className="mt-2 text-[15px]">{r.name}</h3><p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">{r.lore}</p></div></button>
+          <div className="mt-auto flex flex-wrap items-center justify-between gap-2 p-4"><span className="font-mono text-xs text-muted-foreground">{has?'Na coleção':`${relicPrice(state, r.id, r.price)} moedas`}</span>{has?<Button size="sm" variant="outline" disabled={!shown && display.length>=DISPLAY_LIMIT} onClick={()=>toggle(r.id)}>{shown?'Retirar':'Expor'}</Button>:<BuyButton price={relicPrice(state, r.id, r.price)} balance={derived.balance} onBuy={()=>setSelected(r)}>Adquirir</BuyButton>}</div>
         </article>
       })}</div> : earned.length ? <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{earned.map(m=><article key={m.id} className="gx-panel flex items-center gap-4 border p-4"><button onClick={()=>setMedal(m)} aria-label={`Ver conquista ${m.name}`}><MedalBadge icon={m.icon} tier={m.tier} className="size-16"/></button><div className="flex-1"><h3 className="text-sm font-semibold">{m.name}</h3><p className="mt-1 text-xs text-muted-foreground">{m.desc}</p><Button className="mt-3" size="sm" variant="outline" disabled={!display.includes('medal:'+m.id)&&display.length>=DISPLAY_LIMIT} onClick={()=>toggle('medal:'+m.id)}>{display.includes('medal:'+m.id)?'Retirar':'Expor conquista'}</Button></div></article>)}</div>:<div className="border border-dashed border-[var(--line-strong)] p-8 text-center"><Crown className="mx-auto mb-3 text-primary"/><p>Seu primeiro troféu começa com uma aula.</p><Button asChild className="mt-4"><Link to="/trilha">Continuar estudando</Link></Button></div>}
     </section>
