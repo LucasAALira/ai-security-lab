@@ -4,9 +4,7 @@ import { Button } from '@/components/ui/button'
 import { formatNumber } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
-/** Botão de compra do mercado negro. Com saldo, a linha acende em âmbar; sem saldo, fica
- *  "Acesso negado · saldo insuficiente" em carmim apagado (desabilitado, mas legível) e diz
- *  quanto falta. `blocked` cobre outros impedimentos, como o limite de escudos. */
+/** Mostra a diferença entre o preço e o saldo quando faltam moedas. */
 export function BuyButton({
   price,
   balance,
@@ -36,8 +34,8 @@ export function BuyButton({
     return (
       <Button size={size} disabled className={cn('gx-denied h-auto max-w-full min-h-9 shrink py-1.5 text-left leading-tight whitespace-normal', className)}>
         <ShieldX aria-hidden="true" />
-        Acesso negado · saldo insuficiente
-        <span className="sr-only">: faltam {formatNumber(missing)} moedas</span>
+        {missing === 1 ? 'Falta 1 moeda' : `Faltam ${formatNumber(missing)} moedas`}
+        <span className="sr-only"> · saldo insuficiente</span>
       </Button>
     )
   }
