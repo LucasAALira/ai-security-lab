@@ -434,13 +434,11 @@
   --color-tier: var(--tier);
   --color-tier-soft: var(--tier-soft);
   --color-tier-line: var(--tier-line);
-  /* Pixelify Sans lê e comanda; Press Start 2P só enfeita (marca, título de página, inscrições);
-     JetBrains Mono fica só em código (`font-code`). `font-mono` agora é a fonte dos rótulos e dados. */
-  --font-sans: "Pixelify Sans Variable", "Pixelify Sans", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
-  --font-serif: "Pixelify Sans Variable", "Pixelify Sans", ui-monospace, Menlo, Consolas, monospace;
-  --font-display: "Pixelify Sans Variable", "Pixelify Sans", ui-monospace, Menlo, Consolas, monospace;
-  --font-pixel: "Press Start 2P", "Pixelify Sans Variable", ui-monospace, Menlo, Consolas, monospace;
-  --font-mono: "Pixelify Sans Variable", "Pixelify Sans", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  /* Inter para leitura, Cinzel para títulos e JetBrains Mono para código. */
+  --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
+  --font-serif: "Cinzel Variable", Cinzel, Georgia, serif;
+  --font-display: "Cinzel Variable", Cinzel, Georgia, serif;
+  --font-mono: "Inter Variable", Inter, system-ui, sans-serif;
   --font-code: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -542,7 +540,7 @@
   .study-prose.is-small p, .study-prose.is-small li { font-size: 12.5px; line-height: 1.7; color: var(--muted-foreground); }
 
   .pentest-prose { font-size: 14px; }
-  .pentest-prose .eyebrow { color: var(--primary); font-size: 10px; font-weight: 650; letter-spacing: 0.2em; }
+  .pentest-prose .eyebrow { color: var(--primary); font-size: 12px; font-weight: 650; letter-spacing: 0.08em; }
   .pentest-prose h3 { margin: 0.75rem 0; font-size: 24px; line-height: 1.4; font-weight: 500; color: var(--foreground); }
   .pentest-prose h4 { margin: 1.75rem 0 1rem; padding-bottom: 0.65rem; border-bottom: 1px solid var(--tint-line); font-size: 19px; font-weight: 500; color: var(--foreground); }
   .pentest-prose h5 { margin: 1.4rem 0 0.5rem; font-size: 15px; font-weight: 600; color: var(--primary); }
