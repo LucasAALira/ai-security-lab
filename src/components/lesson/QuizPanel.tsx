@@ -7,11 +7,12 @@ import { useProgress } from '@/state/ProgressProvider'
 interface Props {
   module: number
   locked: boolean
+  onStrike: (ok: boolean) => void
   onResult: (lines: string[]) => void
 }
 
 /** Quiz do módulo: duas questões, resposta conferida na hora, explicação em cada alternativa. */
-export function QuizPanel({ module, locked, onResult }: Props) {
+export function QuizPanel({ module, locked, onStrike, onResult }: Props) {
   const { state, dispatch } = useProgress()
   const m = modules[module]
   return (
@@ -36,6 +37,7 @@ export function QuizPanel({ module, locked, onResult }: Props) {
             disabled={locked}
             disabledReason="Módulo bloqueado na trilha: acenda a fogueira dos pré-requisitos para responder."
             onAnswer={(_choice, ok) => {
+              onStrike(ok)
               const result = dispatch(ok ? { type: 'answer', module, index: j } : { type: 'miss', module, index: j })
               const lines = eventsToText(result.events)
               onResult(lines)

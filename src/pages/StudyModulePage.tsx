@@ -1,3 +1,4 @@
+import { CombatArena, useCombat } from '@/components/study/CombatArena'
 import { BookOpen, Check, Code2, Flame, HelpCircle, Layers, PenLine, ShieldCheck, Swords } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router'
@@ -57,6 +58,7 @@ function Lesson({ index }: { index: number }) {
   const locked = !info.unlocked
   // Módulo de acesso antecipado ainda fechado: em vez das abas, a prévia com as formas de abrir.
   const gated = Boolean(m.earlyAccess) && locked
+  const combat = useCombat()
   const [tab, setTab] = useState<Tab>(() => initialTab(params.get('aba'), s))
   const [message, setMessage] = useState(DEFAULT_MESSAGE)
   const moveFocus = useRef(false)
@@ -201,6 +203,10 @@ function Lesson({ index }: { index: number }) {
                   </TabsTrigger>
                 ))}
               </TabsList>
+              {!locked && (
+                <CombatArena module={index} turn={tab === 'quiz' ? combat.turn : undefined}
+                  solved={s.solved.filter(Boolean).length} total={m.questions.length} />
+              )}
 
               {PART_TABS.map((p, j) => (
                 <TabsContent key={p.tab} value={p.tab} className="mt-3 rounded-xl border border-border bg-background/30 p-4 sm:p-5">
@@ -227,7 +233,7 @@ function Lesson({ index }: { index: number }) {
               </TabsContent>
 
               <TabsContent value="quiz" className="mt-3 rounded-xl border border-border bg-background/30 p-4 sm:p-5">
-                <QuizPanel module={index} locked={locked} onResult={announce} />
+                <QuizPanel onStrike={combat.strike} module={index} locked={locked} onResult={announce} />
                 <p className="mt-4 text-xs text-muted-foreground">
                   {s.solved.filter(Boolean).length} de {QUESTIONS_PER_MODULE} questões acertadas.
                 </p>

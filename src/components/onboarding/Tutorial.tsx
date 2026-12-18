@@ -1,3 +1,4 @@
+import { CombatArena, useCombat } from '@/components/study/CombatArena'
 import { useState } from 'react'
 import { ArrowRight, Check, SkipForward } from 'lucide-react'
 import { QuestionCard } from '@/components/study/QuestionCard'
@@ -19,6 +20,7 @@ const ETAPAS = ['Conceito', 'Exemplo', 'Como corrigir'] as const
  *  continua vendo o convite na jornada e não perde nada. */
 export function Tutorial() {
   const { state, dispatch } = useProgress()
+  const combat = useCombat()
   const m = modules[MODULO_TUTORIAL]
   const s = state.modules[MODULO_TUTORIAL]
   const [passo, setPasso] = useState(0)
@@ -37,6 +39,7 @@ export function Tutorial() {
   }
 
   function responder(_choice: number, ok: boolean): string | void {
+    combat.strike(ok)
     if (!ok) {
       dispatch({ type: 'miss', module: MODULO_TUTORIAL, index: 0 })
       return
@@ -73,33 +76,36 @@ export function Tutorial() {
       </ol>
 
       <div className="mt-4 border border-border bg-background/30 p-4 sm:p-5">
-        {passo < ultima ? (
-          <>
-            <h2 className="text-xl leading-snug">{ETAPAS[passo]}</h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-foreground/90">{m.parts[passo]}</p>
-            <Button className="mt-5" onClick={() => ler(passo)}>
-              {passo === ultima - 1 ? 'Ir para a questão' : 'Continuar'} <ArrowRight aria-hidden="true" />
-            </Button>
-          </>
-        ) : (
-          <>
-            <h2 className="text-xl leading-snug">Uma questão para fechar</h2>
-            <p className="mt-1 mb-4 text-[13px] text-muted-foreground">Errar não trava nada: a explicação aparece e você tenta de novo.</p>
-            <QuestionCard
-              number={1}
-              title={pergunta.title}
-              options={pergunta.options}
-              correct={pergunta.correct}
-              feedback={pergunta.feedback}
-              hint={pergunta.hint}
-              solved={s.solved[0]}
-              onAnswer={responder}
-            />
-            <Button className="mt-5" onClick={() => sair('feito')}>
-              Entrar no santuário <ArrowRight aria-hidden="true" />
-            </Button>
-          </>
-        )}
+        <CombatArena module={MODULO_TUTORIAL} turn={combat.turn} solved={s.solved[0] ? 1 : 0} total={1} />
+        <div className="mt-4">
+          {passo < ultima ? (
+            <>
+              <h2 className="text-xl leading-snug">{ETAPAS[passo]}</h2>
+              <p className="mt-3 text-[15px] leading-relaxed text-foreground/90">{m.parts[passo]}</p>
+              <Button className="mt-5" onClick={() => ler(passo)}>
+                {passo === ultima - 1 ? 'Ir para a questão' : 'Continuar'} <ArrowRight aria-hidden="true" />
+              </Button>
+            </>
+          ) : (
+            <>
+              <h2 className="text-xl leading-snug">Uma questão para fechar</h2>
+              <p className="mt-1 mb-4 text-[13px] text-muted-foreground">Errar não trava nada: a explicação aparece e você tenta de novo.</p>
+              <QuestionCard
+                number={1}
+                title={pergunta.title}
+                options={pergunta.options}
+                correct={pergunta.correct}
+                feedback={pergunta.feedback}
+                hint={pergunta.hint}
+                solved={s.solved[0]}
+                onAnswer={responder}
+              />
+              <Button className="mt-5" onClick={() => sair('feito')}>
+                Entrar no santuário <ArrowRight aria-hidden="true" />
+              </Button>
+            </>
+          )}
+        </div>
       </div>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
