@@ -1,3 +1,4 @@
+import { CombatArena, useCombat } from '@/components/study/CombatArena'
 import { ArrowLeft, ArrowRight, Check, RotateCcw, Skull, Swords, Trophy } from 'lucide-react'
 import { useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router'
@@ -28,6 +29,7 @@ function Arena({ module }: { module: number }) {
   const boss = bossOfModule(module)
   const m = modules[module]
   useDocumentTitle(boss ? `${boss.name} · chefe do módulo ${m.number}` : `Chefe do módulo ${m.number}`)
+  const combat = useCombat()
   const run = state.bosses[module]
   const total = boss ? Math.min(BOSS_QUESTIONS, boss.questions.length) : 0
   const allDone = Boolean(boss) && run.done.slice(0, total).every(Boolean)
@@ -50,6 +52,7 @@ function Arena({ module }: { module: number }) {
   const q = boss.questions[view]
 
   function answer(choice: number, ok: boolean): string | void {
+    combat.strike(ok)
     const result = dispatch({ type: 'bossAnswer', module, index: view, option: choice })
     if (!ok) return
     const win = result.events.find((e) => e.kind === 'boss')
@@ -60,11 +63,13 @@ function Arena({ module }: { module: number }) {
   }
 
   function next() {
+    combat.reset()
     if (view < total - 1) setView(view + 1)
     else setStage('result')
   }
 
   function again() {
+    combat.reset()
     dispatch({ type: 'bossRetry', module })
     setView(0)
     setStage('play')
@@ -77,9 +82,9 @@ function Arena({ module }: { module: number }) {
       </Link>
 
       <header className="mt-3">
-        <div className="boss-dialog-banner" data-vencido={run.won ? 'true' : undefined}>
+        {(!lit || stage === 'result') && <div className="boss-dialog-banner" data-vencido={run.won ? 'true' : undefined}>
           <BossPortrait shape={formaDoModulo(module)} vencido={Boolean(run.won)} className="boss-dialog-sprite" />
-        </div>
+        </div>}
         <p className="gx-inscription mt-4">
           Chefe do módulo {m.number} · {m.title}
         </p>
@@ -131,6 +136,8 @@ function Arena({ module }: { module: number }) {
           </>
         ) : (
           <>
+            <CombatArena module={module} opponent={boss.name} turn={combat.turn}
+              solved={run.done.slice(0, total).filter(Boolean).length} total={total} />
             <ol aria-label="Cenários do chefe" className="flex flex-wrap items-center gap-2 text-xs">
               {Array.from({ length: total }, (_, i) => (
                 <li
