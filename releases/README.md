@@ -6,12 +6,17 @@ O aplicativo é o mesmo site, empacotado: todo o conteúdo vai dentro do APK e f
 
 A **2.8.0** (versionCode 10) inclui a [navegação por páginas e a lista de UX e QA](../docs/UX-QA.md). O projeto Android padrão conserva o identificador original. O fluxo APK no GitHub Actions disponibiliza o artefato quando a execução termina com sucesso.
 
-Para testar em paralelo, gere **AI Security Lab UX** com `UX_PREVIEW=1 sh scripts/build-apk.sh ai-security-lab-2.8.0-ux.apk` após compilar o site. A prévia tem armazenamento próprio. Exporte no Relicário da instalação anterior e importe a cópia na prévia se quiser continuar de onde parou.
+[Baixar AI Security Lab UX 2.8.0 para Android](https://github.com/LucasAALira/ai-security-lab/raw/refs/heads/Dev/releases/ai-security-lab-2.8.0-ux.apk)
 
-O pacote anterior continua aqui:
+Este APK de teste instala o **AI Security Lab UX** ao lado do aplicativo original. Mantenha a instalação anterior até conferir a importação do progresso. A assinatura e o conteúdo do pacote foram verificados. O teste em aparelho físico está pendente.
+
+Para gerar outra cópia da prévia, use `UX_PREVIEW=1 sh scripts/build-apk.sh ai-security-lab-2.8.0-ux.apk` após compilar o site. A prévia tem armazenamento próprio. Exporte no Relicário da instalação anterior e importe a cópia na prévia se quiser continuar de onde parou.
+
+### Pacotes disponíveis
 
 | Arquivo | Versão | versionCode | Tamanho | SHA-256 |
 | --- | --- | --- | --- | --- |
+| [ai-security-lab-2.8.0-ux.apk](./ai-security-lab-2.8.0-ux.apk) | 2.8.0 UX | 10 | 3,82 MiB | `11e4b42a8c82bd0dbaa4f5ab9a8727209f61f8aff0bcd7ecca575a9245846236` |
 | [`ai-security-lab-2.6.0.apk`](./ai-security-lab-2.6.0.apk) | 2.6.0 | 8 | 2.6M | `3df4fbdec4e1f447b337af9ac350549afd6d1a3533827cf63937e9aa9ca4a2d2` |
 
 ### Antes de atualizar o pacote padrão

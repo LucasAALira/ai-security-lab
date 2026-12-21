@@ -282,6 +282,10 @@ No Windows, substitua `python3` por `py -3`. O servidor aceita conexões da rede
 
 ## 📱 App Android (APK)
 
+[Baixar o APK de teste 2.8.0 UX](https://github.com/LucasAALira/ai-security-lab/raw/refs/heads/Dev/releases/ai-security-lab-2.8.0-ux.apk) · [Instalação e SHA-256](releases/README.md)
+
+A prévia pode ser instalada ao lado do aplicativo anterior. Para transferir o progresso, exporte o backup no Relicário e importe a cópia no **AI Security Lab UX**.
+
 O site também vira um app Android: um WebView em Java puro, sem bibliotecas de terceiros, que leva o site inteiro dentro do APK. Funciona sem internet e guarda o progresso no próprio aparelho. O projeto fica em `android/`.
 
 O site é servido de dentro do pacote por um endereço https reservado pelo Android para conteúdo local (`appassets.androidplatform.net`), e não por `file://`: assim a página roda numa origem de verdade, com `localStorage`, `fetch` e módulos funcionando como no navegador — e é ali que o progresso fica. Nada sai do aparelho; o que não está no pacote devolve 404 e endereços de outros domínios abrem no navegador.
