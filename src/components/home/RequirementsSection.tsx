@@ -2,9 +2,9 @@ export function RequirementsSection() {
   return (
     <section id="requisitos" aria-labelledby="requisitos-titulo" className="mb-14 border-t border-tint-line pt-6">
       <div className="text-[10px] font-semibold tracking-[0.2em] text-primary">ANTES DE COMEÇAR</div>
-      <h2 id="requisitos-titulo" className="my-3 text-[26px] leading-tight font-medium tracking-tight sm:text-3xl">
+      <h1 id="requisitos-titulo" className="my-3 text-[26px] leading-tight font-medium tracking-tight sm:text-3xl">
         Pré-requisitos educacionais
-      </h2>
+      </h1>
       <p className="mb-5 text-sm text-muted-foreground">
         Não é exigido diploma ou certificação. Para aproveitar a trilha, revise os fundamentos abaixo. As recomendações por módulo ajudam a escolher a ordem; o acesso é livre.
       </p>

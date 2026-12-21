@@ -87,7 +87,7 @@ describe('seção de horas e dias', () => {
         </ProgressProvider>
       </MemoryRouter>,
     )
-    expect(screen.getByRole('heading', { level: 2, name: 'Horas e dias de estudo' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Horas e dias de estudo' })).toBeInTheDocument()
     const valor = (rotulo: string) => screen.getByText(rotulo).previousElementSibling?.textContent
     expect(valor('Tempo de estudo ao todo')).toBe('3 h 20 min')
     expect(valor('dias com atividade registrada')).toBe('14')

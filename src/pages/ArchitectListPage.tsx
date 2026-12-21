@@ -24,7 +24,7 @@ export function ArchitectListPage() {
         aside={`${approved}/${architectProjects.length} revisões aprovadas`}
       />
 
-      <div className="mt-5 grid gap-3 rounded-xl border border-tint-line bg-tint p-4 text-[13px] leading-relaxed md:grid-cols-3">
+      <div className="mt-5 grid gap-3 rounded-xl border border-tint-line bg-tint p-4 text-[13px] leading-relaxed sm:grid-cols-2 xl:grid-cols-3">
         <p>
           <strong>Corrigido por regras:</strong> ameaças que se aplicam (há distratores), controles obrigatórios, onde cada controle fica, ameaças críticas tratadas, custo e complexidade.
         </p>
@@ -36,7 +36,7 @@ export function ArchitectListPage() {
         </p>
       </div>
 
-      <ul className="mt-6 grid gap-4 md:grid-cols-3">
+      <ul className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {architectProjects.map((p) => {
           const a = state.architect[p.id]
           return (
@@ -70,7 +70,7 @@ export function ArchitectListPage() {
                 </Badge>
               </div>
               <div className="mt-auto pt-4">
-                <Button asChild size="sm">
+                <Button asChild size="sm" className="h-auto min-h-11 max-w-full whitespace-normal">
                   <Link to={`/arquiteto/${p.id}`}>
                     {a?.started ? 'Continuar a revisão' : 'Começar a revisão'} <ArrowRight aria-hidden="true" />
                   </Link>

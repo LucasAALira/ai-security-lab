@@ -12,6 +12,7 @@
 #   KEYSTORE       keystore para assinar (criado como chave de depuração se não existir)
 #   KS_PASS        senha do keystore (padrão: android, a convenção das chaves de depuração)
 #
+# UX_PREVIEW=1 cria uma instalação separada para testar sem substituir o aplicativo atual.
 # Uso: npm run build && sh scripts/build-apk.sh [saída.apk]
 set -eu
 
@@ -36,6 +37,16 @@ ZIPALIGN=${ZIPALIGN:-$(dirname "$AAPT2")/zipalign}
 rm -rf "$work"
 mkdir -p "$work/assets/public" "$work/gen" "$work/classes" "$work/dex" "$(dirname "$out")"
 
+if [ "${UX_PREVIEW:-0}" = 1 ]; then
+  # Mantém os recursos e o provedor de backup da prévia isolados do pacote normal.
+  cp -R "$app" "$work/preview"
+  app=$work/preview
+  pkg=$pkg.ux280
+  sed -i 's/>AI Security Lab</>AI Security Lab UX</' "$app/res/values/strings.xml"
+  sed -i "s/io[.]github[.]lucasaalira[.]aisecuritylab/$pkg/g" "$app/AndroidManifest.xml"
+  find "$app/java" -name '*.java' -exec sed -i "s/io[.]github[.]lucasaalira[.]aisecuritylab/$pkg/g" {} +
+fi
+
 echo "1/6 Site: copiando dist/ para dentro do app"
 cp -R "$root/dist/." "$work/assets/public/"
 
@@ -53,7 +64,7 @@ echo "4/6 Código: compilando o Java"
 find "$app/java" "$work/gen" -name '*.java' > "$work/sources.txt"
 javac -nowarn -source 8 -target 8 -bootclasspath "$ANDROID_JAR" -encoding UTF-8 \
   -d "$work/classes" @"$work/sources.txt" 2>&1 | grep -v "^warning: \[options\]" || true
-[ -f "$work/classes/io/github/lucasaalira/aisecuritylab/MainActivity.class" ] || { echo "Falha ao compilar o Java." >&2; exit 1; }
+[ -f "$work/classes/$(printf '%s' "$pkg" | tr . /)/MainActivity.class" ] || { echo "Falha ao compilar o Java." >&2; exit 1; }
 
 echo "5/6 Dex"
 find "$work/classes" -name '*.class' > "$work/classes.txt"

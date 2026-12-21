@@ -77,14 +77,17 @@ export function BattleGallery() {
   // Mantém o quadro escolhido visível quando se navega pelo teclado ou pelos botões.
   useEffect(() => {
     const alvo = faixa.current?.children[atual] as HTMLElement | undefined
-    alvo?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' })
+    if (!alvo || !faixa.current) return
+    const list = faixa.current
+    const delta = alvo.getBoundingClientRect().left - list.getBoundingClientRect().left
+    list.scrollLeft += delta - (list.clientWidth - alvo.offsetWidth) / 2
   }, [atual])
 
   const quadro = quadros[atual]
 
   return (
     <section id="cronicas" aria-labelledby="cronicas-titulo" className="mb-14">
-      <SectionHeading
+      <SectionHeading level="h1"
         eyebrow="Crônicas"
         id="cronicas-titulo"
         title="Crônicas do santuário"
@@ -142,7 +145,7 @@ export function BattleGallery() {
               <p className="gx-inscription">
                 {quadro.selo} · {quadro.venceu ? 'derrubado' : 'de pé'}
               </p>
-              <h3 className="mt-1 text-[19px] leading-tight font-semibold">{quadro.nome}</h3>
+              <h2 className="mt-1 text-[19px] leading-tight font-semibold">{quadro.nome}</h2>
               <p className="text-[13px] text-muted-foreground">{quadro.epiteto}</p>
               <p className="mt-1 text-[13px] text-[var(--gold-anodized)] italic">{quadro.legenda}</p>
             </div>

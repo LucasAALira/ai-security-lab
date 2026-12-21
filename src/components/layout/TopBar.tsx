@@ -21,13 +21,13 @@ export function TopBar() {
   const pct = level.next === null ? 100 : Math.max(0, Math.min(100, Math.round(((summary.xp - level.start) / span) * 100)))
   const nextName = level.next === null ? null : LEVELS[level.number]?.name
   const charging = useRise(summary.xp)
-  const chip = 'inline-flex min-h-9 items-center gap-1.5 border border-[var(--line)] bg-[var(--glass-strong)] px-2.5 font-mono text-[12.5px] font-semibold tabular-nums'
+  const chip = 'inline-flex min-h-11 items-center gap-1.5 border border-[var(--line)] bg-[var(--glass-strong)] px-2.5 font-mono text-[12.5px] font-semibold tabular-nums'
 
   return (
     <header className="flex min-h-16 items-center justify-between gap-3 border-b border-[var(--line)] py-2.5 md:min-h-[76px]">
       <Link
         to="/conquistas"
-        className="group flex min-w-0 items-center gap-2.5 rounded-[2px] focus-visible:outline-2"
+        className="group flex min-h-11 min-w-0 items-center gap-2.5 max-sm:gap-1 rounded-[2px] focus-visible:outline-2"
       >
         <LevelBadge level={level.number} className="size-10" />
         <span className="relative min-w-0">
@@ -35,7 +35,7 @@ export function TopBar() {
             Nível {level.number} <span className="font-normal text-muted-foreground">· {level.name}</span>
           </span>
           <span className="mt-1 flex items-center gap-2">
-            <span className="gx-gauge relative h-2 w-[clamp(72px,16vw,180px)]" aria-hidden="true">
+            <span className="gx-gauge relative h-2 w-[clamp(42px,16vw,180px)] shrink" aria-hidden="true">
               <span className={cn('gx-gauge-fill block', charging && 'is-charging')} style={{ transform: `translateX(-${100 - pct}%)` }} />
             </span>
             <span className="text-[11.5px] text-muted-foreground tabular-nums" data-testid="xp-header">

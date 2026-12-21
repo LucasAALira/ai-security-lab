@@ -1,12 +1,15 @@
 import { lazy, useEffect } from 'react'
 import { HashRouter, Navigate, Route, Routes, useParams } from 'react-router'
 import { AppSplash } from '@/components/gothic/AppSplash'
+import { navGroups } from '@/components/layout/nav'
 import { Shell } from '@/components/layout/Shell'
 import { setupBackButton } from '@/lib/native'
 import { HomePage } from '@/pages/HomePage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 
 // As outras páginas (com o texto das matérias, a revisão e a loja) só são baixadas quando abertas.
+const DirectoryPage = lazy(() => import('@/pages/DirectoryPage').then((m) => ({ default: m.DirectoryPage })))
+const SectionPage = lazy(() => import('@/pages/SectionPage').then((m) => ({ default: m.SectionPage })))
 const AchievementsPage = lazy(() => import('@/pages/AchievementsPage').then((m) => ({ default: m.AchievementsPage })))
 const TrailPage = lazy(() => import('@/pages/TrailPage').then((m) => ({ default: m.TrailPage })))
 const ChallengesPage = lazy(() => import('@/pages/ChallengesPage').then((m) => ({ default: m.ChallengesPage })))
@@ -53,6 +56,12 @@ export function App() {
       <Routes>
         <Route element={<Shell />}>
           <Route path="/" element={<HomePage />} />
+          {navGroups.filter((g) => g.items.length).map((group) => (
+            <Route key={group.to} path={group.to} element={<DirectoryPage group={group} />} />
+          ))}
+          {['contratos', 'tempo', 'cronicas', 'tarefas', 'requisitos', 'modulos', 'laboratorio', 'cenarios', 'cenarios/:caso', 'pentest', 'materias'].map((path) => (
+            <Route key={path} path={path} element={<SectionPage />} />
+          ))}
           <Route path="trilha" element={<TrailPage />} />
           <Route path="modulo/:n" element={<StudyModulePage />} />
           <Route path="trilha/modulo/:n" element={<LegacyModuleRedirect />} />

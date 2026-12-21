@@ -30,11 +30,11 @@ function abrir(vitorias: Record<number, { won: string; flawless: boolean }> = {}
 describe('crônicas do santuário', () => {
   it('tem um quadro por guardião e conta os derrubados', () => {
     abrir({ 0: { won: '2026-10-02', flawless: true }, 3: { won: '2026-10-29', flawless: false } })
-    expect(screen.getByRole('heading', { level: 2, name: 'Crônicas do santuário' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Crônicas do santuário' })).toBeInTheDocument()
     const total = bosses.length + errantes.length
     expect(screen.getAllByRole('tab').length).toBe(total)
     expect(screen.getByText(`2/${total} derrubados`)).toBeInTheDocument()
-    expect(screen.getByRole('heading', { level: 3, name: bosses[0].name })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: bosses[0].name })).toBeInTheDocument()
     expect(screen.getByText(/Caiu em 02\/10\/2026, sem um erro sequer\./)).toBeInTheDocument()
   })
 
@@ -42,11 +42,11 @@ describe('crônicas do santuário', () => {
     const user = userEvent.setup()
     abrir()
     await user.click(screen.getByRole('button', { name: 'Próximo quadro' }))
-    expect(screen.getByRole('heading', { level: 3, name: bosses[1].name })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: bosses[1].name })).toBeInTheDocument()
     // voltar duas vezes dá a volta e chega no último quadro, que é o errante do fim da lista
     await user.click(screen.getByRole('button', { name: 'Quadro anterior' }))
     await user.click(screen.getByRole('button', { name: 'Quadro anterior' }))
-    expect(screen.getByRole('heading', { level: 3, name: errantes.at(-1)!.nome })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: errantes.at(-1)!.nome })).toBeInTheDocument()
   })
 
   it('escolhe um quadro pela faixa de miniaturas', async () => {
@@ -74,7 +74,7 @@ describe('crônicas do santuário', () => {
     abrir()
     const primeiro = errantes[0]
     await user.click(screen.getByRole('tab', { name: new RegExp(`${primeiro.nome}, ainda de pé`) }))
-    expect(screen.getByRole('heading', { level: 3, name: primeiro.nome })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: primeiro.nome })).toBeInTheDocument()
     expect(screen.getByText(new RegExp(primeiro.fala.slice(0, 30)))).toBeInTheDocument()
     expect(screen.getByText(/Errante · (Gelo|Veneno) · de pé/)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Enfrentar/ })).toHaveAttribute('href', `/errantes/${primeiro.id}`)

@@ -27,7 +27,7 @@ export function DailyPanel() {
 
   return (
     <section id="hoje" aria-labelledby="hoje-titulo" className="mb-14">
-      <SectionHeading
+      <SectionHeading level="h1"
         eyebrow="Contratos"
         id="hoje-titulo"
         title="Contratos do dia"

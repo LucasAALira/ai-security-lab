@@ -40,12 +40,12 @@ export function describeObjective(o: Objective): ObjectiveView {
         cta: 'Enfrentar',
       }
     case 'lab':
-      return { title: 'Analisar o cenário do laboratório de injeção de prompt', detail: `+${o.xp} XP`, to: '/?secao=laboratorio', cta: 'Praticar' }
+      return { title: 'Analisar o cenário do laboratório de injeção de prompt', detail: `+${o.xp} XP`, to: '/laboratorio', cta: 'Praticar' }
     case 'cases':
       return {
         title: `Resolver ${o.left} ${plural(o.left, 'cenário de correção', 'cenários de correção')}`,
         detail: `+${o.xp} XP por cenário`,
-        to: '/?secao=cenarios',
+        to: '/cenarios',
         cta: 'Praticar',
       }
     case 'challenge':

@@ -1,74 +1,96 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router'
+import { MemoryRouter, Route, Routes } from 'react-router'
 import { describe, expect, it } from 'vitest'
 import { progressContext } from '@/data/progress-context'
+import { migrateLegacyUrl, sectionPath } from '@/lib/legacy-url'
+import { DirectoryPage } from '@/pages/DirectoryPage'
+import { HomePage } from '@/pages/HomePage'
+import { SectionPage } from '@/pages/SectionPage'
 import { ProgressProvider } from '@/state/ProgressProvider'
 import { createProgressStore } from '@/state/progress-store'
 import { Sidebar } from './Sidebar'
-import { navGroups } from './nav'
+import { groupOf, navGroups, visibleItems } from './nav'
 
-/* O menu mostra cinco entradas e guarda o resto dentro delas. O que este teste protege: o submenu
-   fechado não deixa os links à mostra (um `hidden` sozinho não vence a classe de display), e quem
-   chega por um link direto encontra o menu já aberto na página em que está. */
-
-function abrir(rota = '/') {
-  const store = createProgressStore({ storage: null, ctx: progressContext, now: () => new Date(2026, 10, 4, 12) })
+function openPage(path = '/') {
+  const store = createProgressStore({ storage: null, ctx: progressContext })
   render(
-    <MemoryRouter initialEntries={[rota]}>
+    <MemoryRouter initialEntries={[path]}>
       <ProgressProvider store={store}>
         <Sidebar />
+        <main>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            {navGroups.slice(1).map((g) => <Route key={g.to} path={g.to} element={<DirectoryPage group={g} />} />)}
+            <Route path="/cenarios/:caso" element={<SectionPage />} />
+            <Route path="*" element={<SectionPage />} />
+          </Routes>
+        </main>
       </ProgressProvider>
     </MemoryRouter>,
   )
-  return screen.getByRole('navigation', { name: 'Navegação principal' })
+  return within(screen.getByRole('navigation', { name: 'Navegação principal' }))
 }
 
-const submenuDe = (nav: HTMLElement, grupo: string) => nav.querySelector<HTMLElement>(`#submenu-${grupo}`)
-
-describe('menu lateral', () => {
-  it('mostra cinco entradas no primeiro nível', () => {
-    const nav = abrir()
-    expect(navGroups.length).toBe(5)
-    // a primeira faixa do menu é a das entradas; os submenus vêm depois dela
-    const topo = [...(nav.firstElementChild?.children ?? [])]
-    expect(topo.length).toBe(5)
-    const nomes = topo.map((e) => e.querySelector<HTMLElement>('[class*="font-semibold"]')?.textContent)
-    expect(nomes).toEqual(['Jornada', 'Estudar', 'Praticar', 'Progresso', 'Biblioteca'])
+describe('navegação por páginas', () => {
+  it('expõe cinco links únicos e destaca a Jornada na raiz', () => {
+    const nav = openPage()
+    expect(nav.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/', '/estudar', '/praticar', '/progresso', '/biblioteca'])
+    expect(nav.getByRole('link', { current: 'page' })).toHaveAttribute('href', '/')
+    expect(screen.queryByText('Contratos do dia')).not.toBeInTheDocument()
   })
 
-  it('submenu fechado não deixa os links à mostra', () => {
-    const nav = abrir()
-    const sub = submenuDe(nav, 'Praticar')!
-    expect(sub).toHaveAttribute('hidden')
-    expect(sub.style.display).toBe('none')
-    expect(within(nav).queryByRole('link', { name: /Campanhas/ })).toBeNull()
-  })
-
-  it('clicar na entrada abre o submenu, e clicar de novo fecha', async () => {
+  it('abre Praticar e o laboratório em telas distintas', async () => {
     const user = userEvent.setup()
-    const nav = abrir()
-    const botao = within(nav).getByRole('button', { name: /Praticar/ })
-    expect(botao).toHaveAttribute('aria-expanded', 'false')
-    await user.click(botao)
-    expect(botao).toHaveAttribute('aria-expanded', 'true')
-    expect(within(nav).getByRole('link', { name: /Campanhas/ })).toHaveAttribute('href', '/campanhas')
-    await user.click(botao)
-    expect(botao).toHaveAttribute('aria-expanded', 'false')
+    const nav = openPage()
+    await user.click(nav.getByRole('link', { name: /Praticar/ }))
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Praticar')
+    await user.click(within(screen.getByRole('main')).getByRole('link', { name: /Laboratório de prompt/ }))
+    expect(nav.getByRole('link', { current: 'location' })).toHaveAttribute('href', '/praticar')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Laboratório')
+    expect(screen.queryByTestId('jornada')).not.toBeInTheDocument()
+    expect(screen.queryByRole('navigation', { name: 'Opções de Praticar' })).not.toBeInTheDocument()
   })
 
-  it('abre um submenu de cada vez', async () => {
+  it('mantém um grupo por destino, inclusive nas páginas internas', () => {
+    const items = navGroups.flatMap((g) => [g, ...g.items])
+    expect(new Set(items.map((i) => i.to)).size).toBe(items.length)
+    for (const g of navGroups) {
+      for (const item of g.items) {
+        expect(item.to).not.toContain('?')
+        expect(groupOf(item.to)).toBe(g)
+      }
+    }
+    expect(groupOf('/modulo/2')?.to).toBe('/estudar')
+    expect(groupOf('/materias/lgpd-ia')?.to).toBe('/biblioteca')
+    expect(groupOf('/cenarios/small-docs')?.to).toBe('/praticar')
+    expect(groupOf('/errantes/geada')?.to).toBe('/progresso')
+  })
+
+  it('só oferece configurações no app', () => {
+    const group = groupOf('/progresso')!
+    expect(visibleItems(group, false).map((i) => i.to)).not.toContain('/configuracoes')
+    expect(visibleItems(group, true).map((i) => i.to)).toContain('/configuracoes')
+  })
+
+  it('migra favoritos de duas gerações sem abrir a tela inicial', () => {
+    openPage('/?secao=hoje')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Contratos do dia')
+    expect(screen.queryByTestId('jornada')).not.toBeInTheDocument()
+    expect(migrateLegacyUrl({ search: '', hash: '#trilhas' })).toBe('#/modulos')
+    expect(migrateLegacyUrl({ search: '?modulo=2', hash: '#trilhas' })).toBe('#/modulo/2')
+    expect(sectionPath('fontes')).toBe('/materias')
+    expect(sectionPath('constructor')).toBeUndefined()
+  })
+
+  it('preserva a trilha escolhida e abre somente o cenário solicitado', async () => {
     const user = userEvent.setup()
-    const nav = abrir()
-    await user.click(within(nav).getByRole('button', { name: /Praticar/ }))
-    await user.click(within(nav).getByRole('button', { name: /Biblioteca/ }))
-    expect(within(nav).getByRole('button', { name: /Praticar/ })).toHaveAttribute('aria-expanded', 'false')
-    expect(within(nav).getByRole('button', { name: /Biblioteca/ })).toHaveAttribute('aria-expanded', 'true')
-  })
-
-  it('quem chega por um link direto encontra o menu aberto na página em que está', () => {
-    const nav = abrir('/loja')
-    expect(within(nav).getByRole('button', { name: /Progresso/ })).toHaveAttribute('aria-expanded', 'true')
-    expect(within(nav).getByRole('link', { name: /Mercador/ })).toHaveAttribute('href', '/loja')
+    openPage('/tarefas')
+    const main = within(screen.getByRole('main'))
+    await user.click(main.getByText('Ver XP, trilhas e sugestões'))
+    expect(main.getAllByRole('link', { name: 'Ver módulos da trilha' })[0].getAttribute('href')).toMatch(/^\/modulos\?trilha=.+/)
+    await user.click(main.getAllByRole('link', { name: 'Resolver cenário' })[0])
+    expect(main.getByRole('heading', { level: 1 })).toHaveTextContent('Chatbot da loja')
+    expect(main.queryByRole('group', { name: 'Porte da empresa' })).not.toBeInTheDocument()
   })
 })

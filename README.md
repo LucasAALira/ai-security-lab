@@ -14,7 +14,7 @@
 
 **Central de estudos de segurança de aplicações e de inteligência artificial para profissionais de AppSec, Security Champions e desenvolvedores.**
 
-![versão 2.6.0](https://img.shields.io/badge/vers%C3%A3o-2.6.0-ff3333?style=flat-square) ![2.342 testes](https://img.shields.io/badge/testes-2.342-dccb94?style=flat-square) ![português](https://img.shields.io/badge/idioma-portugu%C3%AAs-8a8f98?style=flat-square) ![funciona offline](https://img.shields.io/badge/offline-sim-8a8f98?style=flat-square) ![Android 7+](https://img.shields.io/badge/Android-7.0%2B-8a8f98?style=flat-square)
+![versão 2.8.0](https://img.shields.io/badge/vers%C3%A3o-2.8.0-ff3333?style=flat-square) ![2.364 testes](https://img.shields.io/badge/testes-2.364-dccb94?style=flat-square) ![português](https://img.shields.io/badge/idioma-portugu%C3%AAs-8a8f98?style=flat-square) ![funciona offline](https://img.shields.io/badge/offline-sim-8a8f98?style=flat-square) ![Android 7+](https://img.shields.io/badge/Android-7.0%2B-8a8f98?style=flat-square)
 
 Um site de aprendizado em português que reúne aulas, missões investigativas, desafios de código, casos reais e revisões de arquitetura. A proposta é conectar os conceitos de segurança Web, de APIs, Mobile, de IA e da cadeia de suprimentos às decisões do dia a dia das empresas. Funciona inteiro no navegador, sem conta e sem servidor. 🔌
 
@@ -78,7 +78,7 @@ As matérias possuem páginas internas: o conteúdo de estudo pode ser lido dent
 - **Quiz:** perguntas de múltipla escolha com correção e explicações.
 - **Cenários de remediação:** situações fictícias organizadas por porte de empresa, com alternativas de solução e feedback.
 - **🛡️ O cavaleiro do santuário:** a figura ao lado da fogueira, no topo da página inicial, é quem está estudando. Começa descalço, de faca na mão, e veste nove peças ao longo do caminho — umas por XP acumulado, outras pelo que você compra na loja. Veja [O cavaleiro e sua armadura](#cavaleiro).
-- **⏳ Horas e dias de estudo:** na página inicial, o tempo medido ao todo, o tempo de hoje, os dias com atividade registrada e o recorde de dias seguidos. O relógio soma um minuto por vez, só com a aba à frente e com interação recente, no máximo 10 h por dia — aba esquecida aberta não vira hora de estudo. Tudo fica no navegador e entra no backup.
+- **⏳ Horas e dias de estudo:** em **Progresso → Tempo de estudo**, o tempo medido ao todo, o tempo de hoje, os dias com atividade registrada e o recorde de dias seguidos. O relógio soma um minuto por vez, só com a aba à frente e com interação recente, no máximo 10 h por dia — aba esquecida aberta não vira hora de estudo. Tudo fica no navegador e entra no backup.
 - **Anotações e progresso:** armazenamento local no navegador.
 - **Ferramentas e pentest de LLMs:** material textual com exemplos técnicos e situações do cotidiano.
 - **Identidade visual Forja Dracônica:** carvão, aço frio e luz de brasa, com onze temas de cor (três gratuitos e oito na loja), interface responsiva e respeito à preferência do sistema por menos movimento. Veja [Identidade visual](#identidade).
@@ -135,7 +135,7 @@ Uma identidade de carvão, aço frio, tecido gasto e luz de brasa. A imagem de r
 | Elemento | Como funciona |
 | --- | --- |
 | **Início (Santuário do Conhecimento)** | Primeiro vem a missão atual, com uma ação principal. Atrás dela fica a nave do santuário em pixel art — arcos ogivais, pilares, cornija e piso de lajes em perspectiva —, com a fogueira acesa e o seu personagem ao lado dela. |
-| **Navegação** | Cinco entradas, cada uma com a função escrita ao lado: **Jornada** (link direto) e os submenus **Estudar**, **Praticar**, **Progresso** e **Biblioteca**, que abrem ao clicar — um de cada vez, e já aberto na página em que se está. Dentro deles seguem os nomes temáticos de sempre: Arquivos, Contratos, Provações, Relicário, Sala de troféus e Mercador (mercado negro). No app Android aparece também Configurações. |
+| **Navegação** | Jornada, Estudar, Praticar, Progresso e Biblioteca abrem páginas próprias. No celular, as cinco abas ficam na base da tela. No computador, a barra lateral mostra também as páginas da área aberta. [Lista de UX e QA](docs/UX-QA.md) |
 | **Componentes** | Cartões de vidro fumado com borda de 1 px; botões de cantos vivos com chanfro e brilho no hover; medidores de XP em blocos de luz que pulsam quando o XP sobe; molduras cujas linhas pulsam como dados (`dataPulse`). |
 | **Fogueiras** | Na trilha, os pontos de controle e os módulos concluídos são prismas flutuantes sobre nós de servidor. Apagados, aparecem tracejados; acesos, mostram a chama. |
 | **Fontes** | Cinzel em maiúsculas espaçadas nos títulos (H1 a H3), Inter no texto e nos controles e JetBrains Mono no código e nos dados. A fonte fraktur, pouco legível, saiu. Todas vão empacotadas para uso offline. |
@@ -386,7 +386,7 @@ A cena é viva: o personagem respira (o peito incha e os ombros sobem, com orige
 
 ### 🖼️ Crônicas do santuário
 
-Na página inicial, uma galeria com um quadro por guardião da trilha: o seu personagem diante do chefe, nas ruínas. Quem já caiu aparece com a data da queda (e um elogio quando foi sem nenhum erro); quem ainda está de pé fica com uma inscrição no lugar da data. Dá para percorrer pelos botões, pela faixa numerada ou pelas setas do teclado, e **Enfrentar** leva direto à página do chefe.
+Em **Progresso → Crônicas**, uma galeria com um quadro por guardião da trilha: o seu personagem diante do chefe, nas ruínas. Quem já caiu aparece com a data da queda (e um elogio quando foi sem nenhum erro); quem ainda está de pé fica com uma inscrição no lugar da data. Dá para percorrer pelos botões, pela faixa numerada ou pelas setas do teclado, e **Enfrentar** leva direto à página do chefe.
 
 Os guardiões são sete figuras em pixel art — sentinela, sombra, cavaleiro, juíza, máquina, gelo e peçonha — distribuídas pelos nove chefes e pelos [errantes](#errantes) conforme o que cada um representa. Quem está de pé aparece em cores e respira num vaivém de dois quadros; quem já caiu fica parado, em cinza de pedra. Com "reduzir movimento", tudo para.
 
@@ -567,7 +567,7 @@ Ao propor uma alteração, descreva o problema, a solução e como verificar o r
 
 ## 🏆 Sala de troféus e relíquias
 
-Acesse `#/sala-de-trofeus` pelo menu Jogo ou pela loja.
+Acesse `#/sala-de-trofeus` pelo menu Progresso ou pela loja.
 - Dez relíquias cosméticas, com compra única, história e prévia. Não concedem XP. As novas são a Espada Negra da IA (90 moedas) e o Montante Envenenado (80 moedas, do tema envenenamento de dados).
 - Seis nichos, como pedestais de luz holográfica, para expor relíquias compradas e medalhas conquistadas. Retirar uma peça não a remove da coleção.
 - Salão de Pedra incluído; Galeria das Brasas (50 moedas) e Observatório Lunar (70 moedas).

@@ -71,7 +71,7 @@ export function ShopPage() {
           <div className="stat-title font-mono text-[11px] tracking-[0.12em] text-muted-foreground uppercase">Gastas</div>
           <div className="stat-value font-mono text-2xl text-[var(--heading)]">{formatNumber(state.coins.spent)}</div>
           <div className="stat-desc whitespace-normal">
-            <Link to="/?secao=hoje" className="text-primary hover:underline">
+            <Link to="/contratos" className="text-primary hover:underline">
               Ver missões de hoje
             </Link>
           </div>
@@ -93,7 +93,7 @@ export function ShopPage() {
             price={swapPrice(state)}
           >
             <Button asChild size="sm" variant="outline">
-              <Link to="/?secao=hoje">Usar nas missões de hoje</Link>
+              <Link to="/contratos">Usar nas missões de hoje</Link>
             </Button>
           </ItemCard>
           <ItemCard

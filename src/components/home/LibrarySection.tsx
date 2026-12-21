@@ -8,9 +8,9 @@ export function LibrarySection() {
   return (
     <section id="fontes" aria-labelledby="fontes-titulo" className="mb-14">
       <div className="text-[10px] font-semibold tracking-[0.2em] text-primary">BIBLIOTECA INTERNA</div>
-      <h2 id="fontes-titulo" className="my-3 text-[26px] leading-tight font-medium tracking-tight sm:text-3xl">
-        As matérias, explicadas aqui.
-      </h2>
+      <h1 id="fontes-titulo" className="my-3 text-[26px] leading-tight font-medium tracking-tight sm:text-3xl">
+        Matérias de estudo
+      </h1>
       <p className="text-sm text-muted-foreground">Textos completos com conceitos, exemplos e atividades de revisão. Escolha uma matéria para estudar dentro do AI Security Lab.</p>
       <div className="mt-6 grid border-t border-border sm:grid-cols-2 min-[1151px]:grid-cols-3">
         {modules.map((m) => (

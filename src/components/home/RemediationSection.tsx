@@ -1,5 +1,7 @@
 import { ArrowRight, Check, ExternalLink } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
+import { Link, useParams, useSearchParams } from 'react-router'
+import { NotFoundHere } from '@/components/common/NotFoundHere'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -20,28 +22,27 @@ const companyDescriptions: Record<CompanySize, string> = {
   Grande: 'Muitas unidades, clientes ou transações: coordene políticas, segregação de funções e testes de isolamento em escala.',
 }
 
-interface Props {
-  size: CompanySize
-  onSizeChange: (size: CompanySize) => void
-  active: number | null
-  onActiveChange: (index: number) => void
-  /** Aumenta quando outra parte da página pede para mostrar o caso aberto. */
-  revealToken: number
-}
-
-export function RemediationSection({ size, onSizeChange, active, onActiveChange, revealToken }: Props) {
+export function RemediationSection() {
   const { state } = useProgress()
-  const workspace = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    if (!revealToken) return
-    workspace.current?.scrollIntoView({ block: 'start' })
-    workspace.current?.focus({ preventScroll: true })
-  }, [revealToken])
+  const { caso } = useParams()
+  const [params, setParams] = useSearchParams()
+  const size = companySizes.find((s) => s === params.get('porte')) ?? 'Pequena'
+  if (caso) {
+    const index = remediationCases.findIndex((c) => c.id === caso)
+    if (index < 0) return <NotFoundHere title="Cenário não encontrado" back="Ver cenários" to="/cenarios" />
+    return (
+      <>
+        <Link className="inline-flex min-h-11 items-center text-primary underline" to={`/cenarios?porte=${encodeURIComponent(remediationCases[index].size)}`}>
+          Ver cenários deste porte
+        </Link>
+        <CaseDetail index={index} />
+      </>
+    )
+  }
 
   return (
     <section id="cenarios" aria-labelledby="scenario-title" className="mb-14 border-t-2 border-primary pt-6">
-      <SectionHeading eyebrow="SANDBOX DE CORREÇÃO" id="scenario-title" title="Vulnerabilidades no dia a dia" aside={<span className="font-sans text-muted-foreground">{state.cases.filter(Boolean).length}/{CASE_COUNT} cenários concluídos</span>} />
+      <SectionHeading level="h1" eyebrow="SANDBOX DE CORREÇÃO" id="scenario-title" title="Vulnerabilidades no dia a dia" aside={<span className="font-sans text-muted-foreground">{state.cases.filter(Boolean).length}/{CASE_COUNT} cenários concluídos</span>} />
       <p className="mt-3 text-[13px] text-muted-foreground">
         Escolha o porte da empresa, investigue o caso e selecione uma solução. Cada primeiro acerto vale <strong className="text-foreground">{XP.fix} XP</strong>. Os cenários são fictícios e a avaliação é local, sem executar ataques ou chamar modelos.
       </p>
@@ -50,7 +51,7 @@ export function RemediationSection({ size, onSizeChange, active, onActiveChange,
       </p>
       <div role="group" aria-label="Porte da empresa" className="my-[18px] flex flex-wrap gap-2">
         {companySizes.map((s) => (
-          <Button key={s} variant={s === size ? 'default' : 'outline'} aria-pressed={s === size} onClick={() => onSizeChange(s)} className={cn(s === size && 'font-semibold')}>
+          <Button key={s} variant={s === size ? 'default' : 'outline'} aria-pressed={s === size} onClick={() => setParams({ porte: s }, { replace: true })} className={cn(s === size && 'font-semibold')}>
             {s === 'Pequena' ? 'Pequena empresa' : s === 'Média' ? 'Média empresa' : 'Grande empresa'}
           </Button>
         ))}
@@ -64,26 +65,24 @@ export function RemediationSection({ size, onSizeChange, active, onActiveChange,
               <Badge variant="secondary" className="self-start rounded text-[9px] text-primary">
                 {c.size} empresa · {XP.fix} XP
               </Badge>
-              <h3 className="mt-3.5 mb-2 text-xl leading-snug">{c.title}</h3>
+              <h2 className="mt-3.5 mb-2 text-xl leading-snug">{c.title}</h2>
               <p className="mb-[18px] text-xs text-muted-foreground">{c.risk}</p>
-              <Button variant="outline" size="sm" className="mt-auto self-start" onClick={() => onActiveChange(i)}>
-                {state.cases[i] ? (
-                  <>
-                    <Check aria-hidden="true" /> Revisar solução
-                  </>
-                ) : (
-                  <>
-                    Investigar e corrigir <ArrowRight aria-hidden="true" />
-                  </>
-                )}
+              <Button variant="outline" size="sm" className="mt-auto self-start" asChild>
+                <Link to={`/cenarios/${c.id}`}>
+                  {state.cases[i] ? (
+                    <>
+                      <Check aria-hidden="true" /> Revisar solução
+                    </>
+                  ) : (
+                    <>
+                      Investigar e corrigir <ArrowRight aria-hidden="true" />
+                    </>
+                  )}
+                </Link>
               </Button>
             </article>
           ),
         )}
-      </div>
-
-      <div ref={workspace} id="case-workspace" tabIndex={-1} className="scroll-mt-5 outline-none">
-        {active !== null ? <CaseDetail key={active} index={active} /> : null}
       </div>
     </section>
   )
@@ -114,7 +113,7 @@ function CaseDetail({ index }: { index: number }) {
       <div className="text-[10px] font-semibold tracking-[0.2em] text-primary">
         CASO {index + 1} / {c.size.toUpperCase()} EMPRESA
       </div>
-      <h3 className="mt-3 mb-[18px] text-2xl leading-snug text-primary max-sm:text-xl">{c.title}</h3>
+      <h1 className="mt-3 mb-5">{c.title}</h1>
       <dl className="mb-6">
         {(
           [
@@ -178,17 +177,17 @@ function CaseDetail({ index }: { index: number }) {
 function SolutionPlan({ c }: { c: RemediationCase }) {
   return (
     <div className="mt-[18px] rounded-md border border-border border-l-4 border-l-primary bg-card p-[18px]">
-      <h4 className="text-sm font-semibold text-primary">Plano de correção</h4>
+      <h2 className="text-sm font-semibold text-primary">Plano de correção</h2>
       <ol className="my-2 list-decimal space-y-2 pl-[22px] text-[13px] leading-[1.8] text-foreground/80">
         {c.solution.map((s) => (
           <li key={s}>{s}</li>
         ))}
       </ol>
-      <h4 className="mt-3 text-sm font-semibold text-primary">Como verificar a correção</h4>
+      <h2 className="mt-3 text-sm font-semibold text-primary">Como verificar a correção</h2>
       <p className="mt-1.5 text-[13px] text-foreground/80">{c.test}</p>
-      <h4 className="mt-3 text-sm font-semibold text-primary">Aplicação para este porte</h4>
+      <h2 className="mt-3 text-sm font-semibold text-primary">Aplicação para este porte</h2>
       <p className="mt-1.5 text-[13px] text-foreground/80">{c.tradeoff}</p>
-      <h4 className="mt-3 text-sm font-semibold text-primary">O que ainda precisa de atenção</h4>
+      <h2 className="mt-3 text-sm font-semibold text-primary">O que ainda precisa de atenção</h2>
       <p className="mt-1.5 text-[13px] text-foreground/80">{c.residual}</p>
       <p className="mt-3 text-xs text-muted-foreground">O acerto confirma a escolha no exercício. A simulação não executa controles nem comprova segurança de um sistema real.</p>
     </div>

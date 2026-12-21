@@ -25,15 +25,15 @@ export function SanctuaryHero() {
   const cavaleiro = knightGear(state, derived.summary.xp)
   const classe = heroOf(state)
   return (
-    <section ref={painel} id="inicio" aria-labelledby="santuario-titulo" className="relative mt-4 mb-12 overflow-hidden border border-[var(--line)] md:mt-6">
-      <div className="relative h-[210px] sm:h-[220px] xl:absolute xl:inset-0 xl:h-auto" aria-hidden="true">
+    <section ref={painel} id="inicio" aria-labelledby="santuario-titulo" className="relative mt-3 mb-4 overflow-hidden border border-[var(--line)] md:mt-6">
+      <div className="relative h-[148px] sm:h-[220px] xl:absolute xl:inset-0 xl:h-auto" aria-hidden="true">
         {/* Um `hero.riv` em src/assets/rive substitui a cena; sem ele, a nave em pixel art, com a fogueira e o personagem. */}
         <RiveSlot src="hero.riv" stateMachine="Hero" className="size-full" fallback={<SanctuaryBackdrop />} />
         <BonfireScene />
       </div>
       {/* véu: escurece a cena atrás do texto (contraste garantido) e a deixa respirar à direita */}
       <div className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,color-mix(in_oklab,var(--background)_96%,transparent)_0%,color-mix(in_oklab,var(--background)_88%,transparent)_46%,transparent_78%)] xl:block" aria-hidden="true" />
-      <div className="relative grid gap-4 bg-[var(--background)] p-4 sm:p-6 xl:max-w-[620px] xl:bg-transparent md:p-9 md:pr-0 lg:py-12 [@media(max-height:520px)]:gap-2 [@media(max-height:520px)]:py-4">
+      <div className="relative grid gap-3 bg-[var(--background)] p-4 sm:p-6 xl:max-w-[620px] xl:bg-transparent md:p-9 md:pr-0 lg:py-12 [@media(max-height:520px)]:gap-2 [@media(max-height:520px)]:py-4">
         <h1 id="santuario-titulo" className="gx-display text-[24px] sm:text-[32px] [@media(max-height:520px)]:text-[21px]">
           Santuário do Conhecimento
         </h1>
@@ -51,7 +51,7 @@ export function SanctuaryHero() {
             <span className="text-primary">equipamento completo</span>
           )}
         </p>
-        <div className="gx-frame grid gap-3 p-5 sm:p-6 [@media(max-height:520px)]:gap-2 [@media(max-height:520px)]:p-4" data-testid="jornada">
+        <div className="gx-frame grid gap-2 p-3 sm:p-6 [@media(max-height:520px)]:gap-2 [@media(max-height:520px)]:p-4" data-testid="jornada">
           <p className="gx-inscription">{j.label}</p>
           <h2 className="text-[19px] leading-snug sm:text-[23px] [@media(max-height:520px)]:text-[17px]">{j.title}</h2>
           {j.context ? <p className="text-[13px] text-primary">{j.context}</p> : null}
@@ -78,7 +78,7 @@ export function SanctuaryHero() {
                 {j.cta} <ArrowRight aria-hidden="true" />
               </Link>
             </Button>
-            <Link to="/?secao=areas" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline-offset-4 hover:underline">
+            <Link to="/areas" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline-offset-4 hover:underline">
               Escolher outra área
             </Link>
           </div>

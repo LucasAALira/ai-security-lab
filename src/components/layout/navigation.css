@@ -1,0 +1,94 @@
+:root { --rail-width: 205px }
+@media (width >= 48rem) { .lab-content { margin-left: var(--rail-width) } }
+.lab-nav {
+  position: fixed;
+  z-index: 30;
+  inset: var(--sat) auto var(--sab) var(--sal);
+  width: var(--rail-width);
+  padding: 20px 12px;
+  overflow-y: auto;
+  background: var(--background);
+  border-right: 1px solid var(--line-strong);
+}
+.lab-tabs { display: grid; gap: 4px; margin-top: 24px }
+.lab-tabs a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 10px;
+  line-height: 1.35;
+}
+.lab-nav nav a { color: var(--foreground) }
+.lab-nav nav a:hover, .lab-entry:hover { background-color: var(--tint); color: var(--primary) }
+.lab-nav nav [aria-current] {
+  background-color: var(--tint-strong);
+  color: var(--primary);
+  box-shadow: inset 3px 0 var(--primary);
+}
+.lab-nav a:focus-visible, .lab-entry:focus-visible { outline: 2px solid var(--primary); outline-offset: -3px }
+.lab-entry {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--line-strong);
+  background-color: var(--card);
+}
+.lab-entry:hover { border-color: var(--primary) }
+.lab-entry:active { background-color: var(--tint-strong) }
+.lab-entry svg { color: var(--primary) }
+.lab-banner {
+  background: linear-gradient(90deg, var(--background) 0%, transparent 120%), url('/assets/cursemark/ruinas-faixa.png') center 55% / cover;
+  image-rendering: pixelated;
+  border-bottom: 2px solid var(--ornament);
+}
+@media (min-width: 1151px) {
+  :root { --rail-width: 245px }
+  .lab-nav { padding-inline: 18px }
+}
+@media (width < 48rem) {
+  :root { --tab-space: calc(68px + var(--sab)); scroll-padding-bottom: calc(var(--tab-space) + 12px) }
+  .lab-nav {
+    inset: auto 0 0;
+    width: auto;
+    padding: 0 var(--sar) var(--sab) var(--sal);
+    border: none;
+    border-top: 1px solid var(--line-strong);
+  }
+  .lab-tabs { grid-template-columns: repeat(5, minmax(0,1fr)); gap: 0; margin: 0 }
+  .lab-tabs a {
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    min-height: 66px;
+    padding: 6px 0;
+    font-size: clamp(10.5px, 3.1vw, 13px);
+    letter-spacing: -0.025em;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .lab-nav nav [aria-current] { box-shadow: inset 0 3px var(--primary) }
+  .lab-entry { gap: 12px; padding: 13px 12px }
+  main .gx-btn { min-height: 44px; max-width: 100%; height: auto; white-space: normal }
+  .sanctuary-player:not([open]) { margin-bottom: 12px }
+  .sanctuary-player summary { min-height: 44px; font-size: 12px }
+}
+
+/* Mantém a arte e os títulos em pixel art, com texto de interface legível em telas pequenas. */
+.lab-tabs, .lab-entry, .lab-nav nav, main nav[aria-label="Você está em"] {
+  font-family: "Inter Variable", system-ui, sans-serif;
+}
+.lab-tabs strong { font-weight: 600 }
+.lab-entry span span:last-child, .lab-tabs span span { color: color-mix(in oklab, var(--foreground) 84%, transparent) }
+main h1 { overflow-wrap: anywhere }
+main [data-slot="select-trigger"] { min-height: 44px; max-width: 100% }
+#laboratorio [data-slot="select-trigger"] { height: auto; text-align: left; white-space: normal; font-size: 14px }
+#laboratorio [data-slot="select-value"] { display: block; line-height: 1.45 }
+[data-slot="select-content"] { max-width: calc(100vw - 32px) }
+[data-slot="select-item"] { min-height: 44px; white-space: normal }
+@media (width < 48rem) {
+  .lab-entry span span:last-child { font-size: 13px }
+  #laboratorio { padding: 14px }
+  #laboratorio > div:last-child { min-width: 0; padding: 12px }
+}

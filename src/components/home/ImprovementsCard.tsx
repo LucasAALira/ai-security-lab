@@ -30,9 +30,9 @@ function view(x: Improvement): View {
     case 'start':
       return { tag: 'Começar', text: `Próximo módulo com pré-requisitos em dia: “${title}”.`, label: 'Abrir módulo', to: `/modulo/${x.module}` }
     case 'lab':
-      return { tag: 'Praticar', text: 'Analise o laboratório de injeção de prompt e registre a revisão.', label: 'Ir ao laboratório', to: '/?secao=laboratorio' }
+      return { tag: 'Praticar', text: 'Analise o laboratório de injeção de prompt e registre a revisão.', label: 'Ir ao laboratório', to: '/laboratorio' }
     case 'cases':
-      return { tag: 'Corrigir', text: `${x.left} ${plural(x.left, 'cenário de correção ainda sem solução', 'cenários de correção ainda sem solução')}.`, label: 'Ver cenários', to: '/?secao=cenarios' }
+      return { tag: 'Corrigir', text: `${x.left} ${plural(x.left, 'cenário de correção ainda sem solução', 'cenários de correção ainda sem solução')}.`, label: 'Ver cenários', to: '/cenarios' }
   }
 }
 

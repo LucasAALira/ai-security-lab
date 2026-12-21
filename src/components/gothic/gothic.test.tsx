@@ -84,7 +84,7 @@ describe('tela de carregamento entre páginas', () => {
     expect(veil).toHaveAttribute('aria-hidden', 'true')
     act(() => void vi.advanceTimersByTime(VEIL_MS + 10))
     expect(screen.queryByTestId('page-veil')).toBeNull()
-    expect(VEIL_MS).toBe(720)
+    expect(VEIL_MS).toBeLessThanOrEqual(200)
   })
 })
 
@@ -100,27 +100,25 @@ describe('brasas de XP', () => {
 })
 
 describe('navegação temática', () => {
-  /* Uma entrada do menu pode ser um grupo com submenu ou um link direto (a Jornada). Os dois
-     contam: o que importa é o destino continuar alcançável pelo menu. */
-  const items = navGroups.flatMap((g) => [...(g.to ? [{ label: g.label, hint: g.hint, to: g.to }] : []), ...g.items])
+  const items = navGroups.flatMap((g) => [g, ...g.items])
 
   it('mostra no máximo cinco entradas no primeiro nível', () => {
     expect(navGroups.length).toBeLessThanOrEqual(5)
-    for (const g of navGroups) expect(Boolean(g.to) !== g.items.length > 0, g.label).toBe(true)
+    for (const g of navGroups) expect(g.to, g.label).toMatch(/^\/[a-z-]*$/)
   })
 
   it('mantém todos os destinos das versões anteriores', () => {
     const before = [
-      '/?secao=inicio', '/areas', '/trilha', '/conquistas', '/?secao=trilhas', '/?secao=tarefas', '/?secao=requisitos', '/?secao=hoje', '/revisao',
-      '/sala-de-trofeus', '/loja', '/campanhas', '/casos', '/arquiteto', '/desafios', '/?secao=laboratorio', '/?secao=cenarios', '/?secao=pentest',
-      '/em-breve', '/?secao=fontes', '/referencias', '/explorar', '/cobertura',
+      '/', '/areas', '/trilha', '/conquistas', '/modulos', '/tarefas', '/requisitos', '/contratos', '/revisao',
+      '/sala-de-trofeus', '/loja', '/campanhas', '/casos', '/arquiteto', '/desafios', '/laboratorio', '/cenarios', '/pentest',
+      '/em-breve', '/materias', '/referencias', '/explorar', '/cobertura',
     ]
     const now = items.map((i) => i.to)
     for (const to of before) expect(now, to).toContain(to)
   })
 
   it('cada nome temático vem com a função escrita ao lado', () => {
-    const themed: Record<string, string> = { Jornada: '/?secao=inicio', Arquivos: '/areas', Contratos: '/?secao=hoje', Provações: '/desafios', Relicário: '/conquistas', Mercador: '/loja' }
+    const themed: Record<string, string> = { Jornada: '/', Arquivos: '/areas', Contratos: '/contratos', Provações: '/desafios', Relicário: '/conquistas', Mercador: '/loja' }
     for (const [label, to] of Object.entries(themed)) {
       const item = items.find((i) => i.label === label)
       expect(item?.to, label).toBe(to)

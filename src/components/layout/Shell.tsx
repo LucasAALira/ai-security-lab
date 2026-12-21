@@ -1,7 +1,7 @@
 import { Abertura } from '@/components/onboarding/Abertura'
 import { SanctuaryPlayer } from '@/components/audio/SanctuaryPlayer'
-import { Suspense, useEffect, useRef, type RefObject } from 'react'
-import { Outlet, useLocation } from 'react-router'
+import { Suspense, useEffect, useLayoutEffect, useRef, type RefObject } from 'react'
+import { Outlet, useLocation, useNavigationType } from 'react-router'
 import { NextObjective } from '@/components/gamification/NextObjective'
 import { LoadingSigil, PageVeil } from '@/components/gothic/PageVeil'
 import { TrialBanner } from '@/components/gothic/TrialBanner'
@@ -18,38 +18,41 @@ function useApplyTheme() {
   }, [state.shop.theme])
 }
 
-/** A página (inicial ou trilha) e o módulo aberto sobre ela contam como uma só. */
-const pageOf = (pathname: string) => (pathname.startsWith('/modulo/') ? '/' : pathname.startsWith('/trilha') ? '/trilha' : pathname)
-
-/** Entre páginas volta ao topo e leva o foco ao conteúdo, para o teclado e o leitor de tela recomeçarem pela página nova. */
-function usePageChange(main: RefObject<HTMLElement | null>) {
-  const { pathname, search } = useLocation()
-  const page = pageOf(pathname)
-  const hasSection = new URLSearchParams(search).has('secao')
-  const first = useRef(true)
+function usePageChange(main: RefObject<HTMLElement | null>, pathname: string) {
+  const navigation = useNavigationType()
+  const positions = useRef(new Map<string, number>())
+  const { key } = useLocation()
+  const lastKey = useRef(key)
   useEffect(() => {
-    if (first.current) {
-      first.current = false
-      return
+    const old = history.scrollRestoration
+    history.scrollRestoration = 'manual'
+    const save = () => positions.current.set(lastKey.current, window.scrollY)
+    window.addEventListener('scroll', save, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', save)
+      history.scrollRestoration = old
     }
-    if (!hasSection) {
-      window.scrollTo(0, 0)
-      main.current?.focus({ preventScroll: true })
-    }
-    // só a troca de página importa; o parâmetro `secao` é tratado por quem rola até a seção
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [page])
+  }, [])
+  const previous = useRef(pathname)
+  useLayoutEffect(() => {
+    lastKey.current = key
+    if (previous.current === pathname) return
+    previous.current = pathname
+    const top = navigation === 'POP' ? positions.current.get(key) ?? 0 : 0
+    window.scrollTo({ top, behavior: 'instant' })
+    main.current?.focus({ preventScroll: true })
+  }, [pathname, main, navigation, key])
 }
 
 export function Shell() {
   useApplyTheme()
   const main = useRef<HTMLElement>(null)
-  usePageChange(main)
-  const page = pageOf(useLocation().pathname)
+  const { pathname: page } = useLocation()
+  usePageChange(main, page)
   // Estas páginas já mostram o objetivo em destaque no próprio conteúdo.
   const showObjective = !['/', '/conquistas', '/trilha', '/sala-de-trofeus'].includes(page)
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen pb-[var(--tab-space,0px)]">
       <button
         type="button"
         className="gx-btn gx-btn-plate sr-only z-[80] px-4 py-2 focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
@@ -58,10 +61,9 @@ export function Shell() {
         Ir para o conteúdo
       </button>
       <Sidebar />
-      <div className="px-5 md:ml-[205px] md:px-7 min-[1151px]:ml-[245px] min-[1151px]:px-[52px] min-[1450px]:px-[75px]">
+      <div className="lab-content px-4 md:px-7 xl:px-12 2xl:px-16">
         <TopBar />
         <SanctuaryPlayer />
-        {showObjective ? <NextObjective className="mx-auto max-w-[1400px]" /> : null}
         <main id="conteudo" ref={main} tabIndex={-1} className="mx-auto max-w-[1400px] pt-0 outline-none">
           <div key={page} className="gx-page-enter">
             <Suspense fallback={<LoadingSigil />}>
@@ -69,6 +71,7 @@ export function Shell() {
             </Suspense>
           </div>
         </main>
+        {showObjective ? <NextObjective className="mx-auto mt-6 max-w-[1400px]" /> : null}
         <Footer />
       </div>
       <PageVeil page={page} />

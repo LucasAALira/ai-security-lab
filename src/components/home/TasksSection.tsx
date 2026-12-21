@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useSearchParams } from 'react-router'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -9,36 +9,36 @@ import { TaskList, type TaskFilter } from './TaskList'
 import { TracksCard } from './TracksCard'
 import { XpPanel } from './XpPanel'
 
-interface Props {
-  onPickTrack: (track: string) => void
-  onOpenCase: (index: number) => void
-}
-
-export function TasksSection({ onPickTrack, onOpenCase }: Props) {
+export function TasksSection() {
+  const [params, setParams] = useSearchParams()
+  const status = params.get('status')
+  const filter: TaskFilter = status === 'all' || status === 'completed' ? status : 'pending'
   const { derived, storageOk } = useProgress()
-  const [filter, setFilter] = useState<TaskFilter>('pending')
   return (
     <section id="tarefas" aria-labelledby="tasktitle" className="mb-14 border-t border-tint-line pt-6">
-      <SectionHeading
+      <SectionHeading level="h1"
         eyebrow="PLANO DE APRENDIZADO"
         id="tasktitle"
-        title="Suas tarefas e conquistas"
+        title="Tarefas e XP"
         aside={
           <span className="font-sans text-foreground/80">
             {derived.summary.steps}/{derived.summary.total} tarefas concluídas
           </span>
         }
       />
-      <XpPanel />
-      <div className="my-5 grid gap-4 min-[901px]:grid-cols-2">
-        <TracksCard onPickTrack={onPickTrack} />
-        <ImprovementsCard />
-      </div>
-      <div className="mt-5 mb-3 flex items-center gap-3 text-xs">
+      <details className="mt-4 border-y border-border">
+        <summary className="cursor-pointer py-3 font-semibold text-primary">Ver XP, trilhas e sugestões</summary>
+        <XpPanel />
+        <div className="my-5 grid gap-4 min-[901px]:grid-cols-2">
+          <TracksCard />
+          <ImprovementsCard />
+        </div>
+      </details>
+      <div className="mt-5 mb-3 flex flex-wrap items-center gap-3 text-xs">
         <Label htmlFor="task-filter" className="text-xs">
           Mostrar tarefas:
         </Label>
-        <Select value={filter} onValueChange={(v) => setFilter(v as TaskFilter)}>
+        <Select value={filter} onValueChange={(v) => setParams(v === 'pending' ? {} : { status: v }, { replace: true })}>
           <SelectTrigger id="task-filter" size="sm" className="w-40">
             <SelectValue />
           </SelectTrigger>
@@ -49,7 +49,7 @@ export function TasksSection({ onPickTrack, onOpenCase }: Props) {
           </SelectContent>
         </Select>
       </div>
-      <TaskList filter={filter} onOpenCase={onOpenCase} />
+      <TaskList filter={filter} />
       <MedalsSection />
       <p role="status" className={storageOk ? 'mt-4 text-xs text-muted-foreground' : 'mt-4 rounded-md border border-warning/50 bg-warning/10 px-3 py-2.5 text-xs text-warning'}>
         {storageOk

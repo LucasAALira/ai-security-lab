@@ -10,7 +10,7 @@ import { useProgress } from '@/state/ProgressProvider'
 export type TaskFilter = 'pending' | 'all' | 'completed'
 
 /** Uma linha por módulo, uma para o laboratório e uma por cenário de correção. */
-export function TaskList({ filter, onOpenCase }: { filter: TaskFilter; onOpenCase: (index: number) => void }) {
+export function TaskList({ filter }: { filter: TaskFilter }) {
   const { state, derived } = useProgress()
   const show = (done: boolean) => !((filter === 'pending' && done) || (filter === 'completed' && !done))
   const rows: React.ReactNode[] = []
@@ -49,7 +49,7 @@ export function TaskList({ filter, onOpenCase }: { filter: TaskFilter; onOpenCas
     rows.push(
       <TaskRow key="lab" title={<StatusTitle done={state.lab}>Laboratório de injeção de prompt</StatusTitle>} meta={`${state.lab ? XP.lab : 0}/${XP.lab} XP`}>
         <p className="my-2 text-xs text-muted-foreground">Analise um cenário e confirme que revisou o resultado.</p>
-        <Link to="/?secao=laboratorio" className="text-xs text-primary hover:underline">
+        <Link to="/laboratorio" className="inline-flex min-h-11 items-center text-sm text-primary hover:underline">
           Ir ao laboratório <ArrowRight className="ml-1 inline size-3.5" aria-hidden="true" />
         </Link>
       </TaskRow>,
@@ -62,8 +62,10 @@ export function TaskList({ filter, onOpenCase }: { filter: TaskFilter; onOpenCas
     rows.push(
       <TaskRow key={c.id} title={<StatusTitle done={done}>{c.title}</StatusTitle>} meta={`${done ? XP.fix : 0}/${XP.fix} XP`}>
         <p className="my-2 text-xs text-muted-foreground">Sandbox de correção · Empresa {c.size.toLowerCase()}</p>
-        <Button variant="outline" size="sm" onClick={() => onOpenCase(i)}>
-          {done ? 'Revisar solução' : 'Resolver cenário'}
+        <Button variant="outline" size="sm" asChild>
+          <Link to={`/cenarios/${c.id}`}>
+            {done ? 'Revisar solução' : 'Resolver cenário'}
+          </Link>
         </Button>
       </TaskRow>,
     )

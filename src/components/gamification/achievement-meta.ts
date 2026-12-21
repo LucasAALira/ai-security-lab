@@ -27,7 +27,7 @@ export function whereToEarn(medal: Medal): { to: string; label: string } | null 
   if (specific[medal.id]) return specific[medal.id]
   switch (medal.category) {
     case 'desafios':
-      return { to: '/?secao=cenarios', label: 'Ver os cenários' }
+      return { to: '/cenarios', label: 'Ver os cenários' }
     case 'campanhas':
       return { to: '/campanhas', label: 'Abrir as campanhas' }
     case 'arquitetura':

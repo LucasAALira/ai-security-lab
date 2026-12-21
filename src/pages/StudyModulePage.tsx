@@ -238,7 +238,7 @@ function Lesson({ index }: { index: number }) {
               id="lesson-message"
               role="status"
               aria-live="polite"
-              className="sticky bottom-0 z-10 mt-5 border border-tint-line bg-tint-strong px-4 py-3 text-xs text-foreground/85" 
+              className="sticky bottom-[var(--tab-space,0px)] z-10 mt-5 border border-tint-line bg-tint-strong px-4 py-3 text-xs text-foreground/85"
             >
               {message}
             </p>

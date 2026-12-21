@@ -123,7 +123,7 @@ export function UnlockModuleCard({ module, className, onUnlocked }: Props) {
           </BuyButton>
           {!enough ? (
             <p className="text-[11px] leading-relaxed text-muted-foreground">
-              Moedas vêm do estudo: 1 a cada 5 XP (vezes o multiplicador da dificuldade), mais missões do dia, baús e revisões. <Link to="/?secao=hoje" className="text-primary underline underline-offset-2">Ver missões de hoje</Link>
+              Moedas vêm do estudo: 1 a cada 5 XP (vezes o multiplicador da dificuldade), mais missões do dia, baús e revisões. <Link to="/contratos" className="text-primary underline underline-offset-2">Ver missões de hoje</Link>
             </p>
           ) : null}
         </div>

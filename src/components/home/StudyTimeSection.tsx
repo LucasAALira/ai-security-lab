@@ -18,7 +18,7 @@ export function StudyTimeSection() {
   ]
   return (
     <section id="tempo" aria-labelledby="tempo-titulo" className="mb-14">
-      <SectionHeading
+      <SectionHeading level="h1"
         eyebrow="Relógio"
         id="tempo-titulo"
         title="Horas e dias de estudo"

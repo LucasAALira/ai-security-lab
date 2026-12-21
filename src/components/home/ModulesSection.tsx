@@ -1,6 +1,5 @@
 import { ArrowRight, Check, Coins, Lock } from 'lucide-react'
-import { useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { TierChip } from '@/components/gamification/TierChip'
 import SpotlightCard from '@/components/reactbits/SpotlightCard'
@@ -20,34 +19,37 @@ import { useProgress } from '@/state/ProgressProvider'
 export type ModuleFilter = 'Todos' | Category
 export const moduleFilters: ModuleFilter[] = ['Todos', 'Fundamentos', 'Ataques e defesa', 'Governança', 'Regulação', 'Engenharia reversa']
 
-interface Props {
-  filter: ModuleFilter
-  onFilterChange: (filter: ModuleFilter) => void
-}
-
 /** O cartão do React Bits usa as mesmas cores do tema do site, em vez das próprias. */
 const CARD_VARS = { '--spotlight-card-surface': 'var(--card)', '--spotlight-card-border': 'var(--border)', '--spotlight-card-shadow': 'none' } as React.CSSProperties
 
-export function ModulesSection({ filter, onFilterChange }: Props) {
+export function ModulesSection() {
   const { state, derived } = useProgress()
-  const [term, setTerm] = useState('')
+  const [params, setParams] = useSearchParams()
+  const filter = moduleFilters.find((item) => item === params.get('trilha')) ?? 'Todos'
+  const term = params.get('busca') ?? ''
+  function update(key: string, value: string) {
+    const next = new URLSearchParams(params)
+    if (value) next.set(key, value)
+    else next.delete(key)
+    setParams(next, { replace: true })
+  }
   const q = term.toLocaleLowerCase('pt-BR')
   const shown = modules.filter((m) => (filter === 'Todos' || m.category === filter) && `${m.title} ${m.summary}`.toLocaleLowerCase('pt-BR').includes(q))
   const pct = Math.round((derived.summary.complete / CORE_MODULE_COUNT) * 100)
 
   return (
     <section id="trilhas" aria-labelledby="trilhas-titulo" className="mb-14">
-      <SectionHeading eyebrow="CONTEÚDO" id="trilhas-titulo" title="Módulos de estudo" description="Comece pelos fundamentos e avance até a governança. A engenharia reversa é um módulo extra, de acesso antecipado." aside={`${pct}% concluído`} />
+      <SectionHeading level="h1" eyebrow="CONTEÚDO" id="trilhas-titulo" title="Módulos de estudo" description="Comece pelos fundamentos e avance até a governança. A engenharia reversa é um módulo extra, de acesso antecipado." aside={`${pct}% concluído`} />
       <Progress value={pct} aria-label="Módulos concluídos" className="my-5 h-[3px]" />
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div role="group" aria-label="Filtrar módulos" className="flex flex-wrap gap-1.5">
           {moduleFilters.map((f) => (
-            <Button key={f} size="sm" variant={f === filter ? 'secondary' : 'ghost'} aria-pressed={f === filter} className={cn('h-8 text-[11px]', f !== filter && 'text-muted-foreground')} onClick={() => onFilterChange(f)}>
+            <Button key={f} size="sm" variant={f === filter ? 'secondary' : 'ghost'} aria-pressed={f === filter} className={cn('min-h-11 text-sm', f !== filter && 'text-muted-foreground')} onClick={() => update('trilha', f === 'Todos' ? '' : f)}>
               {f}
             </Button>
           ))}
         </div>
-        <Input type="search" value={term} onChange={(e) => setTerm(e.target.value)} placeholder="Buscar tema…" aria-label="Buscar módulos" className="h-9 w-full text-xs sm:w-44" />
+        <Input type="search" value={term} onChange={(e) => update('busca', e.target.value)} placeholder="Buscar tema…" aria-label="Buscar módulos" className="h-11 w-full text-base sm:w-44" />
       </div>
       <div className="grid gap-4 sm:grid-cols-2 min-[1151px]:grid-cols-3">
         {shown.map((m) => {
@@ -87,7 +89,7 @@ export function ModulesSection({ filter, onFilterChange }: Props) {
                   {m.level} · {steps}/{TASKS_PER_MODULE} tarefas · {moduleXp(s)}/{MODULE_XP} XP {tierFor(steps, TASKS_PER_MODULE) ? <TierChip tier={tierFor(steps, TASKS_PER_MODULE)} className="ml-1" /> : null}
                 </p>
               )}
-              <Link to={`/modulo/${m.id}`} className="flex items-center justify-between border-t border-border pt-3.5 text-xs text-primary hover:underline focus-visible:ring-2 focus-visible:ring-ring">
+              <Link to={`/modulo/${m.id}`} className="flex min-h-11 items-center justify-between border-t border-border pt-3.5 text-xs text-primary hover:underline focus-visible:ring-2 focus-visible:ring-ring">
                 {done ? (
                   <span className="inline-flex items-center gap-1.5">
                     <Check className="size-3.5" aria-hidden="true" /> Revisar módulo
@@ -102,11 +104,11 @@ export function ModulesSection({ filter, onFilterChange }: Props) {
                 <ArrowRight className="size-3.5" aria-hidden="true" />
               </Link>
               {gated ? (
-                <Link to="/em-breve" className="mt-3 text-[11px] leading-normal text-foreground/60 hover:text-primary">
+                <Link to="/em-breve" className="inline-flex min-h-11 items-center text-sm leading-normal text-foreground/80 hover:text-primary">
                   Ver o que vem por aí →
                 </Link>
               ) : (
-                <Link to={`/materias/${m.slug}`} className="mt-3 text-[11px] leading-normal text-foreground/60 hover:text-primary">
+                <Link to={`/materias/${m.slug}`} className="inline-flex min-h-11 items-center text-sm leading-normal text-foreground/80 hover:text-primary">
                   Ler matéria completa →
                 </Link>
               )}

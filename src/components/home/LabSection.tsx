@@ -34,9 +34,9 @@ export function LabSection() {
     <section id="laboratorio" aria-labelledby="lab-titulo" className="mb-14 grid grid-cols-[minmax(0,1fr)] gap-8 rounded-xl border border-tint-line bg-[linear-gradient(120deg,var(--tint-strong),var(--card))] p-[22px] sm:p-[25px] min-[1151px]:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] min-[1151px]:gap-[50px] min-[1151px]:p-10">
       <div>
         <div className="text-[10px] font-semibold tracking-[0.2em] text-primary">EXERCÍCIO PRÁTICO</div>
-        <h2 id="lab-titulo" className="mt-6 mb-3 text-[26px] leading-tight font-medium tracking-tight sm:text-3xl">
+        <h1 id="lab-titulo" className="mt-3 mb-3 text-[26px] leading-tight font-medium tracking-tight sm:text-3xl">
           Laboratório: injeção de prompt
-        </h2>
+        </h1>
         <p className="text-[13px] text-muted-foreground">Explore uma injeção indireta em um assistente que resume documentos. Observe a fronteira de confiança e escolha uma defesa.</p>
         <small className="mt-3 block text-xs text-muted-foreground">
           Exercício determinístico, sem chamadas a modelos.
@@ -50,7 +50,7 @@ export function LabSection() {
           <span aria-hidden="true">● ● ●</span> PROMPT INJECTION / SANDBOX
         </div>
 
-        <Label htmlFor="scenario" className="mb-1.5 text-[10px] text-muted-foreground">
+        <Label htmlFor="scenario" className="mb-1.5 text-sm text-muted-foreground">
           Documento recuperado
         </Label>
         <Select
@@ -70,7 +70,7 @@ export function LabSection() {
         </Select>
         <pre className="my-3.5 border-l-2 border-primary bg-tint p-3.5 font-code text-xs leading-[1.8] break-words whitespace-pre-wrap text-foreground/85">{payloads[scenario]}</pre>
 
-        <Label htmlFor="defense" className="mb-1.5 text-[10px] text-muted-foreground">
+        <Label htmlFor="defense" className="mb-1.5 text-sm text-muted-foreground">
           Estratégia de proteção
         </Label>
         <Select

@@ -4,14 +4,9 @@ O aplicativo é o mesmo site, empacotado: todo o conteúdo vai dentro do APK e f
 
 ## Versão atual
 
-A **2.7.0** (versionCode 9) é gerada pelo fluxo **APK** em *Actions*. Ele roda sozinho a cada
-mudança no que entra no pacote (`src/`, `public/`, `android/`, `index.html`) nas branches `Dev` e
-`main`, e também pelo botão *Run workflow*. O arquivo fica em *Artifacts*, na execução. O resumo da execução mostra o tamanho
-e o SHA-256 para conferir o download:
+A **2.8.0** (versionCode 10) inclui a [navegação por páginas e a lista de UX e QA](../docs/UX-QA.md). O projeto Android padrão conserva o identificador original. O fluxo APK no GitHub Actions disponibiliza o artefato quando a execução termina com sucesso.
 
-```sh
-sha256sum ai-security-lab-2.7.0.apk
-```
+Para testar em paralelo, gere **AI Security Lab UX** com `UX_PREVIEW=1 sh scripts/build-apk.sh ai-security-lab-2.8.0-ux.apk` após compilar o site. A prévia tem armazenamento próprio. Exporte no Relicário da instalação anterior e importe a cópia na prévia se quiser continuar de onde parou.
 
 O pacote anterior continua aqui:
 
@@ -19,11 +14,9 @@ O pacote anterior continua aqui:
 | --- | --- | --- | --- | --- |
 | [`ai-security-lab-2.6.0.apk`](./ai-security-lab-2.6.0.apk) | 2.6.0 | 8 | 2.6M | `3df4fbdec4e1f447b337af9ac350549afd6d1a3533827cf63937e9aa9ca4a2d2` |
 
-### Antes de instalar a 2.7.0
+### Antes de atualizar o pacote padrão
 
-A chave que assinou a 2.6.0 não está guardada em lugar nenhum, e o Android só aceita atualizar um
-aplicativo quando a assinatura é a mesma. Então, nesta troca: **exporte o progresso** em *Relicário
-› backup*, desinstale o aplicativo atual, instale a 2.7.0 e importe o backup.
+O Android exige a mesma assinatura para atualizar o app existente. Exporte o progresso antes de trocar de instalação. Se as assinaturas forem diferentes, prefira testar com a prévia separada e mantenha o aplicativo antigo até validar o backup.
 
 Para que as próximas versões instalem por cima, guarde uma chave fixa nos segredos do repositório
 (*Settings › Secrets and variables › Actions*): `ANDROID_KEYSTORE_BASE64` (o arquivo em base64, de
@@ -42,6 +35,7 @@ qual das duas situações ocorreu. Uma chave serve para sempre: guarde o arquivo
 
 | Versão | O que entrou |
 | --- | --- |
+| 2.8.0 | Cinco páginas principais, abas fixas no celular, rotas próprias para as antigas seções e filtros preservados na URL. |
 | 2.7.0 | Visual Cursemark em pixel art no site inteiro, com os chefes em sprite; menu de cinco entradas com submenus; chefe e módulo em páginas próprias; abertura com tutorial do módulo 01 e escolha entre três trilhas. |
 | 2.6.0 | Nove amostras de análise de segredos baseadas em casos documentados (23 no total). |
 | 2.5.0 | Treino de análise de código (Escrutínio): 14 amostras de triagem com falsos positivos e o quiz de o que fazer em seguida. |

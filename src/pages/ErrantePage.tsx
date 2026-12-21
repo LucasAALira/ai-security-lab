@@ -22,7 +22,7 @@ export function ErrantePage() {
         <h1 className="text-2xl font-semibold tracking-tight">Guardião não encontrado</h1>
         <p className="mt-3 mb-6 text-sm text-muted-foreground">O endereço pode ter mudado. Os errantes aparecem nas crônicas da página inicial.</p>
         <Button asChild>
-          <Link to="/?secao=cronicas">Ver as crônicas</Link>
+          <Link to="/cronicas">Ver as crônicas</Link>
         </Button>
       </div>
     )
@@ -35,7 +35,7 @@ export function ErrantePage() {
       <nav aria-label="Você está em" className="mb-4 text-xs text-muted-foreground">
         <ol className="m-0 flex list-none flex-wrap gap-1.5 p-0">
           <li>
-            <Link to="/?secao=cronicas" className="underline underline-offset-2 hover:text-primary">
+            <Link to="/cronicas" className="underline underline-offset-2 hover:text-primary">
               Crônicas
             </Link>
           </li>

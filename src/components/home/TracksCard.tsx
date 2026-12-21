@@ -6,7 +6,7 @@ import { plural, tierNames } from '@/lib/format'
 import { useProgress } from '@/state/ProgressProvider'
 
 /** Evolução por trilha: cada categoria de módulos tem uma medalha que sobe com as tarefas concluídas. */
-export function TracksCard({ onPickTrack }: { onPickTrack: (track: string) => void }) {
+export function TracksCard() {
   const { derived } = useProgress()
   return (
     <section aria-labelledby="tracks-title" className="rounded-lg border border-border bg-card p-5 max-sm:p-4">
@@ -31,7 +31,7 @@ export function TracksCard({ onPickTrack }: { onPickTrack: (track: string) => vo
                 {t.xp}/{t.maxXp} XP · {t.complete}/{t.count} {plural(t.count, 'módulo', 'módulos')} · {t.steps}/{t.maxSteps} tarefas{next}
               </p>
               <Button asChild variant="outline" size="sm">
-                <Link to="/?secao=trilhas" onClick={() => onPickTrack(t.name)}>
+                <Link to={`/modulos?trilha=${encodeURIComponent(t.name)}`}>
                   Ver módulos da trilha
                 </Link>
               </Button>

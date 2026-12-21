@@ -86,7 +86,7 @@ export function MissionView({ content, spec }: { content: MissionContent; spec: 
       : spec.kind === 'dossier'
         ? { to: '/casos', label: 'Voltar aos casos reais' }
         : spec.kind === 'errante'
-          ? { to: '/?secao=cronicas', label: 'Voltar às crônicas' }
+          ? { to: '/cronicas', label: 'Voltar às crônicas' }
           : { to: '/campanhas', label: 'Voltar às campanhas' }
   const total = spec.activities.length
   const pending = firstPending(state, spec, m)

@@ -96,7 +96,7 @@ function Intro({ canReview, reviewsToday, onStart }: { canReview: boolean; revie
       ) : (
         <p role="note" className="rounded-md border border-tint-line bg-tint px-4 py-3 text-sm">
           Acerte pelo menos {REVIEW.minPool} questões nos módulos para liberar a revisão.{' '}
-          <Link to="/?secao=trilhas" className="text-primary underline underline-offset-4">
+          <Link to="/modulos" className="text-primary underline underline-offset-4">
             Ir para os módulos
           </Link>
         </p>
