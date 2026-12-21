@@ -38,7 +38,7 @@
 /* sem a tarja de texto ao lado, a cena fica no meio da faixa. O espaço de cima é padding, e
    não margem: a margem do filho colapsaria com a da faixa e a cabeça encostaria na borda ao
    inchar o peito na respiração. */
-@media(max-width:1199px){.bonfire-scene{--altura-heroi:170px;position:static;display:flex;flex-direction:column;align-items:center;margin:0 auto;padding-top:18px}.bonfire-scene figcaption{display:none}}
+@media(max-width:1023px){.bonfire-scene{--altura-heroi:170px;position:static;display:flex;flex-direction:column;align-items:center;margin:0 auto;padding-top:18px}.bonfire-scene figcaption{display:none}}
 @media(max-width:640px){.bonfire-scene{--altura-heroi:138px}}
 @media(prefers-reduced-motion:reduce){
   .bonfire-scene *{animation:none!important}

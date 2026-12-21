@@ -58,7 +58,7 @@ export function Shell() {
         Ir para o conteúdo
       </button>
       <Sidebar />
-      <div className="px-5 md:ml-[205px] md:px-7 min-[1151px]:ml-[245px] min-[1151px]:px-[52px] min-[1450px]:px-[75px]">
+      <div className="lab-content px-5 md:ml-[205px] md:px-7 min-[1151px]:ml-[245px] min-[1151px]:px-[52px] min-[1450px]:px-[75px]">
         <TopBar />
         <SanctuaryPlayer />
         {showObjective ? <NextObjective className="mx-auto max-w-[1400px]" /> : null}

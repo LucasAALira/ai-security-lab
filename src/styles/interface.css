@@ -1,0 +1,169 @@
+/* Superfícies comuns ao site e ao WebView. A arte mantém a escala de pixel original. */
+.lab-rail.gx-glass, .lab-content :is(.gx-panel,.gx-counter,.lab-mission) {
+  clip-path: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--glass-strong);
+}
+.lab-rail.gx-glass::after, .lab-content :is(.gx-panel,.gx-counter,.lab-mission)::after,
+.lab-content .lab-mission::before { content: none; }
+.lab-rail.gx-glass { border-width: 0 1px 0 0; border-radius: 0; background: var(--background); }
+.lab-rail nav :is(a,button) { border-radius: 6px; min-height: 44px; }
+.lab-rail nav svg { color: var(--primary); }
+.lab-rail nav [aria-current] { color: var(--primary); background-color: var(--tint-strong); }
+.lab-content .lab-mission {
+  background: linear-gradient(120deg,var(--tint), transparent 65%),var(--glass-strong);
+  border-left: 3px solid var(--primary);
+}
+.lab-content .gx-btn:not([data-variant=link],.gx-btn-ghost) {
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  letter-spacing: normal;
+}
+.lab-content .gx-btn.gx-btn-plate {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 700;
+}
+.lab-content .gx-btn.gx-btn-plate:hover { filter: brightness(1.08); }
+.lab-content :is(input[type=search],select,[role=combobox]) {
+  border: 1px solid var(--line-strong);
+  background-color: var(--card);
+  box-shadow: none;
+  border-radius: 7px;
+  min-height: 44px;
+}
+.lab-content :is(select,input,[role=combobox],.gx-btn):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+.lab-content .sanctuary-player { border-radius: 8px; }
+.lab-content .lab-filters > * { min-width: 0; }
+.lab-content .lab-filters :is(select,button) { max-width: 100%; }
+@media (max-width:1099px) { .lab-filters > :nth-child(3) { grid-column: 1 / -1; } }
+@media (min-width:768px) {
+  .lab-content .sanctuary-player { margin: 8px auto 14px; }
+  .lab-content .sanctuary-player summary { min-height: 44px; font-size: 13px; }
+  #inicio { border-radius: 12px; }
+  @media (min-width:1024px) and (max-width:1199px) {
+    .lab-scene .bonfire-scene { position: absolute; right: 5%; bottom: 10%; --altura-heroi: 21vw; }
+  }
+  .lab-intro .lab-gear { order: 1; }
+  .lab-intro .lab-mission { gap: 10px; padding: 18px; }
+  .lab-intro .lab-mission .gx-btn { min-height: 46px; }
+  .lab-intro #santuario-titulo { font-size: clamp(21px, 2.1vw, 30px); }
+  .lab-content header a { min-height: 40px; }
+}
+@media (max-width:767px) {
+  .lab-content .lab-mission { border: none; border-top: 1px solid var(--ornament-soft); border-radius: 0; }
+  .lab-balance.stats { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .lab-balance.stats .stat { padding: 12px; min-width: 0; gap: 4px; }
+  .lab-balance.stats .stat:first-child { grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid var(--line); }
+  .lab-balance .stat-title { white-space: normal; }
+  .lab-balance .stat-desc { overflow-wrap: anywhere; font-size: 13px; }
+  .lab-balance .stat-desc a { display: inline-flex; align-items: center; min-height: 44px; }
+  .lab-content form[role=search] label { font-size: 13px; }
+  .lab-content main p.text-muted-foreground, .lab-sheet small { color: color-mix(in oklab,var(--foreground) 80%,var(--card)); }
+  .lab-content main h1 { text-wrap: balance; }
+}
+/* O menu usa as mesmas rotas e a paleta equipada no Mercador. */
+@media (max-width: 767px) {
+  :root { --dock: 64px; scroll-padding-bottom: calc(var(--dock) + var(--sab) + 12px); }
+  .lab-content { padding-inline: clamp(12px, 4vw, 22px); padding-bottom: calc(var(--dock) + var(--sab) + 16px); }
+  .lab-content .sticky.bottom-0 { bottom: calc(var(--dock) + var(--sab)); }
+  .lab-content > header { min-height: 54px; padding-block: 5px; }
+  .lab-content > header a, .lab-content .gx-btn { min-height: 46px; }
+  .lab-content .sanctuary-player { margin: 0 auto 10px; border-inline: none; }
+  .lab-content .sanctuary-player summary { min-height: 44px; font: 600 13px/1.3 var(--font-sans); text-transform: none; letter-spacing: normal; padding: 6px 10px; }
+  .lab-content .sanctuary-state { display: inline; font-size: 12px; }
+  .gx-veil { display: none; }
+  .lab-dock, .lab-sheet {
+    position: fixed;
+    inset: auto var(--sar) 0 var(--sal);
+    background: var(--card);
+    color: var(--foreground);
+    border-top: 1px solid var(--ornament);
+    box-shadow: 0 -6px 24px #0006;
+    padding-bottom: var(--sab);
+  }
+  .lab-dock {
+    z-index: 32;
+    display: grid;
+    grid-template-columns: repeat(5,minmax(0,1fr));
+  }
+  .lab-dock > * {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    min-height: var(--dock);
+    font-size: clamp(10px, 3.05vw, 13px);
+    line-height: 1.2;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    color: color-mix(in oklab, var(--foreground) 84%, var(--card));
+  }
+  .lab-dock [aria-current], .lab-dock [data-state=open] {
+    background: linear-gradient(var(--tint-strong), transparent);
+    box-shadow: inset 0 3px var(--primary);
+    color: var(--primary);
+  }
+  .lab-shade { position: fixed; inset: 0; z-index: 70; background: #030507ad; }
+  .lab-sheet {
+    z-index: 71;
+    max-height: calc(90dvh - var(--sat));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-inline: 16px;
+    padding-bottom: calc(12px + var(--sab));
+    border-radius: 16px 16px 0 0;
+  }
+  .lab-sheet-title, .lab-sheet a { display: flex; align-items: center; gap: 12px; min-height: 56px; }
+  .lab-sheet-title { position: sticky; top: 0; background: var(--card); color: var(--primary); }
+  .lab-sheet-title h2 { font-size: 20px; }
+  .lab-sheet-title button { display: grid; place-items: center; width: 48px; height: 48px; margin-left: auto; }
+  .lab-sheet a { justify-content: space-between; border-top: 1px solid var(--line); padding: 10px 6px; font-size: 15px; }
+  .lab-sheet small { display: block; color: var(--muted-foreground); font-size: 13px; }
+  .lab-sheet a svg, .lab-sheet [aria-current] { color: var(--primary); }
+  :is(.lab-dock,.lab-sheet) :focus-visible { outline: 2px solid var(--primary); outline-offset: -3px; }
+  :is(.lab-dock,.lab-sheet) :is(a,button):active { background-color: var(--tint-strong); }
+  #inicio { margin: 0 0 20px; border-radius: 12px; }
+  .lab-scene { height: clamp(150px, 23svh, 220px); }
+  .lab-scene .bonfire-scene { --altura-heroi: clamp(111px, calc(23svh - 40px), 172px); padding-top: 12px; }
+  .lab-intro { padding: 0; gap: 0; }
+  .lab-intro > div:first-child { display: none; }
+  .lab-intro #santuario-titulo {
+    padding: 24px 14px 10px;
+    margin-top: -48px;
+    background: linear-gradient(transparent, var(--background) 72%);
+    font-size: clamp(15px, 4.2vw, 20px);
+    text-align: center;
+    line-height: 1.35;
+  }
+  .lab-intro .lab-mission { padding: 14px; gap: 8px; border-inline: none; box-shadow: none; }
+  .lab-mission h2 { font-size: 18px; text-wrap: balance; }
+  .lab-mission p { line-height: 1.45; }
+  .lab-mission ul { gap: 5px 12px; }
+  .lab-mission .gx-btn { min-height: 50px; border-radius: 6px; }
+  .lab-gear { order: 1; margin: 0; padding: 10px 14px; gap: 0 6px; }
+  .lab-gear a { display: flex; align-items: center; min-height: 44px; }
+  #inicio nav a { padding: 12px; gap: 6px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .lab-sheet { animation: lab-up 175ms ease-out; }
+    .gx-page-enter { animation: lab-up 145ms ease-out; }
+    .lab-dock svg, .lab-mission .gx-btn { transition: transform 120ms ease-out; }
+    .lab-dock :active svg, .lab-mission .gx-btn:active { transform: scale(.96); }
+  }
+}
+@keyframes lab-up {
+  from { opacity: .4; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (min-width:1024px) {
+  /* A legenda não deve empurrar o personagem para trás do cartão. */
+  .lab-scene .bonfire-scene { width: 38%; right: 3%; }
+  .lab-scene .bonfire-scene-palco { justify-content: center; }
+  .lab-scene .bonfire-scene figcaption { line-height: 1.45; text-wrap: balance; }
+}

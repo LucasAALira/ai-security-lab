@@ -11,7 +11,7 @@ android {
         // 24 (Android 7.0) é onde o WebView já tem shouldInterceptRequest com WebResourceRequest.
         minSdk 24
         targetSdk 34
-        versionCode 9
+        versionCode 10
         versionName '2.7.0'
     }
 
