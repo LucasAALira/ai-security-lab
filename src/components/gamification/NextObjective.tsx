@@ -23,7 +23,7 @@ export function NextObjective({ variant = 'bar', className }: { variant?: 'bar' 
       <Crosshair className="size-4 shrink-0 text-primary" aria-hidden="true" />
       <p className="min-w-0 flex-1 leading-snug">
         <span className="block text-[10px] font-semibold tracking-[0.18em] text-primary uppercase">Próximo objetivo</span>
-        <span className={cn('block font-medium', isCard ? 'text-[15px]' : 'truncate')}>{view.title}</span>
+        <span className={cn('block font-medium', isCard ? 'text-[15px]' : 'line-clamp-2 md:truncate')}>{view.title}</span>
         <span className={cn('text-xs text-muted-foreground', isCard ? 'block' : 'hidden truncate md:block')}>{view.detail}</span>
       </p>
       <Button asChild size="sm" className="shrink-0">

@@ -57,7 +57,7 @@ export function ShopPage() {
       ) : null}
 
       {/* O terminal: saldo em destaque, o que entrou e o que saiu. */}
-      <div className="gx-counter stats stats-vertical mt-6 w-full min-[1000px]:grid min-[1000px]:grid-cols-3">
+      <div className="lab-balance gx-counter stats stats-vertical mt-6 w-full min-[1000px]:grid min-[1000px]:grid-cols-3">
         <div className="stat">
           <div className="stat-title font-mono text-[11px] tracking-[0.12em] text-muted-foreground uppercase">Saldo</div>
           <div className="stat-value flex items-center gap-2 font-mono text-3xl text-[var(--amber)]" aria-live="polite">

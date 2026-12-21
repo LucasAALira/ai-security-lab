@@ -4,6 +4,12 @@ import { isNativeApp } from '@/lib/native'
 import { containsPage, groupOf, navGroups, visibleItems } from './nav'
 import './navigation.css'
 
+const compact = globalThis.matchMedia?.('(max-width: 767px)')
+function subscribe(onChange: () => void) {
+  compact?.addEventListener?.('change', onChange)
+  return () => compact?.removeEventListener?.('change', onChange)
+}
+
 export function Sidebar() {
   const { pathname } = useLocation()
   const current = groupOf(pathname)
