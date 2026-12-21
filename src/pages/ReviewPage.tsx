@@ -95,7 +95,7 @@ function Intro({ canReview, reviewsToday, onStart }: { canReview: boolean; revie
           {coinsLeft ? `Moedas: ${REVIEW.coinsPerSession} por sessão, +${REVIEW.perfectBonus} se não perder nenhuma vida (as ${REVIEW.coinSessionsPerDay} primeiras do dia).` : `As moedas de hoje já foram pagas (${REVIEW.coinSessionsPerDay} sessões), mas a revisão continua valendo como estudo.`}
         </li>
       </ul>
-      <p className="mb-6 text-xs text-muted-foreground">Atalhos: teclas 1 a 4 escolhem a alternativa, Enter confere e continua.</p>
+      <p className="mb-6 text-xs text-muted-foreground max-md:sr-only">Atalhos: teclas 1 a 4 escolhem a alternativa, Enter confere e continua.</p>
       {canReview ? (
         <Button size="lg" onClick={onStart}>
           Começar revisão

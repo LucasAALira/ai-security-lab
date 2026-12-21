@@ -66,7 +66,7 @@ export function ExplorePage() {
             <Input id="explorar-q" type="search" value={query} onChange={(e) => setParam('q', e.target.value)} placeholder="Ex.: token, IDOR, pipeline, WebView…" className="pl-8" autoComplete="off" />
           </div>
         </div>
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2 min-[1100px]:grid-cols-5">
+        <div className="lab-filters grid grid-cols-2 gap-3 min-[1100px]:grid-cols-5">
           <FilterSelect id="explorar-progresso" label="Progresso" value={progress ?? FILTER_ALL}
             onChange={v => setParam('progresso', v)} options={Object.entries(progressLabels).map(([id, label]) => ({ id, label }))} />
           <FilterSelect id="explorar-tipo" label="Tipo" value={kind ?? FILTER_ALL} onChange={(v) => setParam('tipo', v)} options={searchKinds.map((k) => ({ id: k, label: k[0].toUpperCase() + k.slice(1) }))} />

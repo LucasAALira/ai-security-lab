@@ -35,14 +35,14 @@ export function SanctuaryHero() {
   return (
     <section ref={painel} id="inicio" aria-labelledby="santuario-titulo" className="relative isolate mt-4 mb-9 overflow-hidden rounded-xl border border-[var(--line)] md:mt-6">
       <div className="relative isolate">
-        <div className="relative h-[210px] sm:h-[220px] xl:absolute xl:inset-0 xl:h-auto" aria-hidden="true">
+        <div className="lab-scene relative h-[210px] sm:h-[220px] lg:absolute lg:inset-0 lg:h-auto" aria-hidden="true">
           {/* Um `hero.riv` em src/assets/rive substitui a cena; sem ele, a nave em pixel art, com a fogueira e o personagem. */}
           <RiveSlot src="hero.riv" stateMachine="Hero" className="size-full" fallback={<SanctuaryBackdrop />} />
           <BonfireScene />
         </div>
         {/* véu: escurece a cena atrás do texto (contraste garantido) e a deixa respirar à direita */}
-        <div className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,color-mix(in_oklab,var(--background)_96%,transparent)_0%,color-mix(in_oklab,var(--background)_88%,transparent)_46%,transparent_78%)] xl:block" aria-hidden="true" />
-        <div className="relative z-10 grid grid-cols-[minmax(0,1fr)] gap-4 bg-[var(--background)] p-4 sm:p-6 xl:max-w-[620px] xl:bg-transparent md:p-8 xl:pr-0 [@media(max-height:520px)]:gap-2 [@media(max-height:520px)]:py-4">
+        <div className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,color-mix(in_oklab,var(--background)_96%,transparent)_0%,color-mix(in_oklab,var(--background)_88%,transparent)_46%,transparent_78%)] lg:block" aria-hidden="true" />
+        <div className="lab-intro relative z-10 grid grid-cols-[minmax(0,1fr)] gap-4 bg-[var(--background)] p-4 sm:p-6 lg:max-w-[56%] lg:bg-transparent md:p-8 lg:pr-0 [@media(max-height:520px)]:gap-2 [@media(max-height:520px)]:py-4">
           <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-primary">
             <span aria-hidden="true" className="h-px w-8 bg-current" />
             AppSec e segurança de IA
@@ -51,7 +51,7 @@ export function SanctuaryHero() {
             Santuário do Conhecimento
           </h1>
           {/* Quem é a figura ao lado da fogueira, e o que falta para a próxima peça dela. */}
-          <p className="-mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted-foreground">
+          <p className="lab-gear -mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted-foreground">
             <Shield className="size-4 text-primary" aria-hidden="true" />
             <span>
               <span className="font-semibold text-[var(--gold-anodized)]">{classe.nome}</span> · {cavaleiro.titulo} · {cavaleiro.completo} de {cavaleiro.total} peças
@@ -64,7 +64,7 @@ export function SanctuaryHero() {
               <span className="text-primary">equipamento completo</span>
             )}
           </p>
-          <div className="gx-frame grid min-w-0 gap-3 p-4 sm:p-6 [@media(max-height:520px)]:gap-2 [@media(max-height:520px)]:p-4" data-testid="jornada">
+          <div className="lab-mission gx-frame grid min-w-0 gap-3 p-4 sm:p-6 [@media(max-height:520px)]:gap-2 [@media(max-height:520px)]:p-4" data-testid="jornada">
             <p className="gx-inscription">{j.label}</p>
             <h2 className="text-[19px] leading-snug sm:text-[23px] [@media(max-height:520px)]:text-[17px]">{j.title}</h2>
             {j.context ? <p className="text-[13px] text-primary">{j.context}</p> : null}
