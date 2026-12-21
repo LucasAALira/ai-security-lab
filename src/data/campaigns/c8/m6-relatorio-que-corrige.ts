@@ -73,7 +73,7 @@ export const relatorioQueCorrige: MissionContent = {
       rows: [
         { text: '`res/strings.json` do pacote 2.4.0 contém a chave `mk_live_…` (sha256 do pacote: 41c9e0b7…)', why: 'É observação localizada e verificável, com a amostra identificada pelo hash.' },
         { text: 'A chave provavelmente é compartilhada por todos os clientes do fornecedor', why: 'É uma inferência razoável a partir de um pacote único distribuído a todos, mas não foi confirmada.' },
-        { text: 'A chamada ao provedor de mapas deve passar por um servidor do fornecedor, com a chave fora do pacote', why: 'É a mudança proposta, não algo observado no artefato.' },
+        { text: 'O fornecedor deve revogar a chave e consultar o provedor de mapas pelo servidor, com a nova chave em um cofre de segredos', why: 'É a mudança proposta, não algo observado no artefato.' },
         { text: 'Na versão 2.4.0, o `postinstall` executa `sh` sobre um arquivo baixado de um endereço externo', why: 'Está escrito no script do pacote: qualquer pessoa confere abrindo o mesmo arquivo.' },
       ],
       choices: ['Fato observado', 'Hipótese', 'Recomendação'],

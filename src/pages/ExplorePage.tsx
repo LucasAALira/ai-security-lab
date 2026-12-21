@@ -1,5 +1,7 @@
+import { progressLabels, searchProgress } from '@/lib/search-progress'
+import { useProgress } from '@/state/ProgressProvider'
 import { Search } from 'lucide-react'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { FILTER_ALL, FilterSelect } from '@/components/common/FilterSelect'
 import { SectionHeading } from '@/components/common/SectionHeading'
@@ -24,6 +26,9 @@ export function ExplorePage() {
   const [params, setParams] = useSearchParams()
   const [limit, setLimit] = useState(PAGE)
 
+  const { state, ctx } = useProgress()
+  const status = useMemo(() => searchProgress(state, ctx), [state, ctx])
+  const progress = Object.keys(progressLabels).find(id => id === params.get('progresso'))
   const query = params.get('q') ?? ''
   const kind = searchKinds.find((k) => k === params.get('tipo'))
   const area = areas.find((a) => a.id === params.get('area'))?.id
@@ -43,8 +48,8 @@ export function ExplorePage() {
     )
   }
 
-  const results = search({ query, kind, area, level, platform })
-  const filtered = Boolean(query.trim() || kind || area || level || platform)
+  const results = search({ query, kind, area, level, platform }).filter(r => !progress || status(r) === progress)
+  const filtered = Boolean(query.trim() || kind || area || level || platform || progress)
   const shown = results.slice(0, limit)
 
   return (
@@ -61,7 +66,9 @@ export function ExplorePage() {
             <Input id="explorar-q" type="search" value={query} onChange={(e) => setParam('q', e.target.value)} placeholder="Ex.: token, IDOR, pipeline, WebView…" className="pl-8" autoComplete="off" />
           </div>
         </div>
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2 min-[1000px]:grid-cols-4">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2 min-[1100px]:grid-cols-5">
+          <FilterSelect id="explorar-progresso" label="Progresso" value={progress ?? FILTER_ALL}
+            onChange={v => setParam('progresso', v)} options={Object.entries(progressLabels).map(([id, label]) => ({ id, label }))} />
           <FilterSelect id="explorar-tipo" label="Tipo" value={kind ?? FILTER_ALL} onChange={(v) => setParam('tipo', v)} options={searchKinds.map((k) => ({ id: k, label: k[0].toUpperCase() + k.slice(1) }))} />
           <FilterSelect id="explorar-area" label="Área" value={area ?? FILTER_ALL} onChange={(v) => setParam('area', v)} options={areas.map((a) => ({ id: a.id, label: a.title }))} />
           <FilterSelect id="explorar-nivel" label="Nível" value={level ?? FILTER_ALL} onChange={(v) => setParam('nivel', v)} options={levels.map((l) => ({ id: l, label: l }))} />
@@ -91,6 +98,7 @@ export function ExplorePage() {
                 <Badge variant="outline" className="rounded text-[10px] uppercase">
                   {r.kind}
                 </Badge>
+                <span className="text-xs text-muted-foreground">{progressLabels[status(r)]}</span>
                 <Link to={r.href} className="min-w-0 text-[15px] font-medium text-primary underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [overflow-wrap:anywhere]">
                   {r.title}
                 </Link>

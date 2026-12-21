@@ -1,5 +1,5 @@
 import { CheckCircle2, Lightbulb, RotateCcw, XCircle } from 'lucide-react'
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
@@ -38,6 +38,12 @@ export function QuestionCard({ number, title, options, correct, feedback, hint, 
   const [result, setResult] = useState<Result | null>(null)
   const [showHint, setShowHint] = useState(false)
   const [tries, setTries] = useState(0)
+
+  const feedbackRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    // O botão de envio fica desabilitado depois do acerto.
+    if (result?.ok) feedbackRef.current?.focus()
+  }, [result])
 
   const locked = solved || result?.ok === true
   const answered = locked || result !== null
@@ -120,7 +126,7 @@ export function QuestionCard({ number, title, options, correct, feedback, hint, 
       </div>
       {showHint && hint && !locked ? <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground">{hint}</p> : null}
 
-      <div role="status" aria-live="polite" className="mt-3 empty:hidden">
+      <div ref={feedbackRef} tabIndex={-1} role="status" aria-live="polite" className="mt-3 empty:hidden">
         {shownFeedback ? (
           <p className={cn('flex items-start gap-2 text-[13px] leading-relaxed', shownFeedback.ok ? 'text-foreground' : 'text-foreground')}>
             {shownFeedback.ok ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" /> : <XCircle className="mt-0.5 size-4 shrink-0 text-destructive" aria-hidden="true" />}

@@ -618,3 +618,10 @@ Na página `#/arquiteto`, os novos projetos incluem DAS interativo, seis compone
 ### 🌲 Paisagens sonoras do santuário
 
 No player do santuário, escolha **Foco: fogueira + mar** ou ative uma paisagem: **Floresta**, **Montanha gelada**, **Montanha de lava / vulcão** e **Toca da aranha na floresta**. Cada ambiente tem volume próprio, usa síntese de áudio local sem arquivos de trilha e funciona offline. A escolha exige ativação, pausa ao ocultar a página e não reinicia sozinha. A música local importada continua independente.
+
+## Progresso e revisão offline
+
+- Em **Backup do progresso**, a importação guarda uma cópia neste navegador. Se faltar espaço, a troca é cancelada. Desfazer substitui também os estudos posteriores à importação. Exporte antes de restaurar ou limpar os dados do navegador.
+- Em **Revisão**, consulte as questões de hoje, as pendentes ou o histórico de erros. Somente o primeiro acerto de uma questão no módulo ou no caderno rende o XP da questão. As recompensas da sessão com vidas seguem separadas.
+- Os intervalos são de 1, 3 e 7 dias após cada acerto, no calendário local. Erros reiniciam o ciclo. A fila inclui atrasos e questões de backups antigos já resolvidas sem data.
+- Em **Explorar**, combine o filtro de progresso com os demais. A URL preserva a seleção. Aulas contam leitura, submódulos incluem a prática obrigatória e projetos de arquitetura exigem avaliação e ADR.

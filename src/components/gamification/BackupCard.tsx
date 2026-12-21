@@ -1,5 +1,5 @@
 import { Download, HardDrive, Upload } from 'lucide-react'
-import { useId, useRef, useState } from 'react'
+import { useId, useRef, useState, useSyncExternalStore } from 'react'
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -19,7 +19,24 @@ interface Pending {
  *  progresso para outro navegador ou aparelho. Importar substitui o progresso atual, então confirma antes. */
 export function BackupCard() {
   const { state, store, ctx } = useProgress()
+  const hasCopy = useSyncExternalStore(store.subscribe, store.hasCopy)
   const input = useRef<HTMLInputElement>(null)
+  const trigger = useRef<HTMLButtonElement | null>(null)
+  const confirmed = useRef(false)
+  const status = useRef<HTMLParagraphElement>(null)
+  const [operation, setOperation] = useState<'undo' | 'forget' | null>(null)
+  function restoreFocus(event: Event) {
+    event.preventDefault()
+    if (confirmed.current) status.current?.focus()
+    else trigger.current?.focus()
+    confirmed.current = false
+  }
+  function report(ok: boolean, success: string) {
+    confirmed.current = true
+    setMessage(ok ? { tone: 'ok', text: success } : {
+      tone: 'error', text: 'Operação cancelada. Confira a cópia, o espaço livre e a permissão de armazenamento. Seu progresso foi mantido.',
+    })
+  }
   const statusId = useId()
   const [message, setMessage] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null)
   const [pending, setPending] = useState<Pending | null>(null)
@@ -49,7 +66,7 @@ export function BackupCard() {
 
   const onFile = async (file: File | undefined) => {
     if (!file) return
-    const result = parseBackup(await file.text())
+    const result = await file.text().then(parseBackup).catch(() => ({ ok: false as const, error: 'Não foi possível ler o arquivo.' }))
     if (input.current) input.current.value = ''
     if (!result.ok) {
       setPending(null)
@@ -63,15 +80,14 @@ export function BackupCard() {
 
   const confirm = () => {
     if (!pending) return
-    store.replace(pending.state)
-    setMessage({ tone: 'ok', text: 'Progresso importado. Os dados anteriores deste navegador foram substituídos.' })
+    report(store.importBackup(pending.state), 'Progresso importado. Você pode desfazer a última importação neste navegador.')
     setPending(null)
   }
 
   const current = summary(state, ctx)
 
   return (
-    <Card className="gap-4 p-5">
+    <Card className="min-w-0 gap-4 p-5 [&_button]:h-auto [&_button]:max-w-full [&_button]:whitespace-normal">
       <div className="flex items-start gap-3">
         <HardDrive className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
         <div>
@@ -87,7 +103,7 @@ export function BackupCard() {
           <Download aria-hidden="true" />
           Exportar progresso
         </Button>
-        <Button variant="outline" onClick={() => input.current?.click()}>
+        <Button variant="outline" onClick={e => { trigger.current = e.currentTarget; input.current?.click() }}>
           <Upload aria-hidden="true" />
           Importar progresso
         </Button>
@@ -102,17 +118,44 @@ export function BackupCard() {
           onChange={(e) => void onFile(e.target.files?.[0])}
         />
       </div>
-      <p id={statusId} role="status" className={message?.tone === 'error' ? 'text-[13px] text-destructive' : 'text-[13px] text-muted-foreground'}>
+      {hasCopy && (
+        <div className="flex flex-wrap gap-2">
+          <Button variant="outline" onClick={e => { trigger.current = e.currentTarget; setOperation('undo') }}>Desfazer última importação</Button>
+          <Button variant="outline" onClick={e => { trigger.current = e.currentTarget; setOperation('forget') }}>Excluir cópia local</Button>
+        </div>
+      )}
+      <p ref={status} tabIndex={-1} id={statusId} role="status" className={message?.tone === 'error' ? 'text-[13px] text-destructive' : 'text-[13px] text-muted-foreground'}>
         {message?.text ?? ''}
       </p>
 
+      <AlertDialog open={operation !== null} onOpenChange={open => !open && setOperation(null)}>
+        <AlertDialogContent className="max-h-[90dvh] overflow-y-auto" onCloseAutoFocus={restoreFocus}>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{operation === 'undo' ? 'Restaurar o progresso anterior?' : 'Excluir a cópia local?'}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {operation === 'undo' ? 'Você perderá as alterações feitas desde a importação. Exporte o progresso atual se quiser guardá-lo.' : 'O progresso atual será mantido. Não será possível desfazer a importação.'}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction onClick={() => {
+              if (operation === 'undo') {
+                const ok = store.undoImport()
+                report(ok, store.hasCopy() ? 'Progresso restaurado. Não foi possível excluir a cópia local.' : 'Progresso anterior restaurado.')
+              }
+              else report(store.forgetImport(), 'Cópia local excluída.')
+            }}>Confirmar</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
       <AlertDialog open={pending !== null} onOpenChange={(open) => !open && setPending(null)}>
-        <AlertDialogContent>
+        <AlertDialogContent className="max-h-[90dvh] overflow-y-auto" onCloseAutoFocus={restoreFocus}>
           <AlertDialogHeader>
             <AlertDialogTitle>Substituir o progresso deste navegador?</AlertDialogTitle>
             <AlertDialogDescription>
               O arquivo{pending?.exportedAt ? ` exportado em ${new Date(pending.exportedAt).toLocaleDateString('pt-BR')}` : ''} tem {pending ? formatNumber(pending.xp) : 0} XP e {pending?.medals ?? 0} conquistas. O progresso atual tem {formatNumber(current.xp)} XP e {current.medals}{' '}
-              conquistas e será substituído. Isso não pode ser desfeito; exporte antes se quiser manter uma cópia.
+              conquistas e será substituído. Uma cópia local substituirá a anterior e permitirá desfazer esta importação mesmo após recarregar.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

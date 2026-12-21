@@ -1,3 +1,4 @@
+import { recordRecall } from './recall'
 import { RELICS, ROOMS, DISPLAY_LIMIT, roomOwned } from './relics'
 import { cleanEconomy, economyOf, modulePrice, relicPrice, roomPrice, shieldPrice, swapPrice, themePrice } from './economy'
 import { questReplacement } from './quests'
@@ -44,7 +45,9 @@ export type Action =
   | { type: 'practice'; module: number }
   /** Acerto de uma questão (a primeira vez que ela é acertada). */
   | { type: 'answer'; module: number; index: number }
-  /** Resposta errada, enquanto a questão ainda não foi acertada. */
+  /** Tentativa de revisão sem novas recompensas. */
+  | { type: 'recall'; module: number; index: number; correct: boolean }
+  /** Resposta errada antes do primeiro acerto. */
   | { type: 'miss'; module: number; index: number }
   | { type: 'solveCase'; index: number }
   | { type: 'completeLab' }
@@ -467,11 +470,16 @@ function mutate(s: StudyState, action: Action, ctx: ProgressContext, now: Date):
       m.practice = true
       s.daily.practices = bump(s.daily.practices)
       return { changed: true, study: true, log: [['practice', `m${n}-pratica`]] }
+    case 'recall':
+      if (!inRange(action.index, QUESTIONS_PER_MODULE) || !m.solved[action.index]) return nothing
+      recordRecall(m, action.index, action.correct, dayKey(now))
+      return { changed: true }
     case 'answer':
       if (!inRange(action.index, QUESTIONS_PER_MODULE) || m.solved[action.index]) return nothing
       if (closed()) return reject('prereq')
       m.firstTry[action.index] = m.misses[action.index] === 0
       m.solved[action.index] = true
+      recordRecall(m, action.index, true, dayKey(now), true)
       s.daily.answers = bump(s.daily.answers)
       return { changed: true, study: true, log: [['answer', `m${n}-q${action.index + 1}`]] }
     case 'miss':
@@ -542,7 +550,7 @@ export function applyAction(state: StudyState, action: Action, ctx: ProgressCont
   // Trocar a dificuldade recalcula valores, mas não é estudo: não conta como XP do dia, não cumpre
   // missões nem rende baú. Só registra a data das conquistas que passarem a valer.
   // Relógio e troca de classe não são estudo: nada de XP, missão, baú ou dia de estudo.
-  if (action.type === 'studyTick' || action.type === 'setHero' || action.type === 'setAbertura') return { state: draft, events: [], changed: true }
+  if (action.type === 'recall' || action.type === 'studyTick' || action.type === 'setHero' || action.type === 'setAbertura') return { state: draft, events: [], changed: true }
 
   if (action.type === 'setEconomy') {
     recordMedals(draft, ctx, dayKey(now))

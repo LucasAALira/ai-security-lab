@@ -1,16 +1,24 @@
 import { useRef } from 'react'
 import { BonfireScene } from './BonfireScene'
-import { ArrowRight, Hourglass, Shield, Sparkles } from 'lucide-react'
+import { ArrowRight, BookOpen, FlaskConical, ScrollText, Swords, Hourglass, Shield, Sparkles } from 'lucide-react'
 import { Link } from 'react-router'
 import { SanctuaryBackdrop } from '@/components/gothic/SanctuaryBackdrop'
 import { usePointerParallax } from '@/components/gothic/use-pointer-parallax'
 import { RiveSlot } from '@/components/rive/RiveSlot'
 import { Button } from '@/components/ui/button'
 import { formatNumber } from '@/lib/format'
+import { CORE_MODULE_COUNT } from '@/lib/progress'
 import { journeyOf } from '@/lib/journey'
 import { heroOf } from '@/lib/hero'
 import { knightGear } from '@/lib/knight'
 import { useProgress } from '@/state/ProgressProvider'
+
+const atalhos = [
+  { id: 'trilhas', icon: BookOpen, title: 'Estudar', detail: 'Todos os módulos' },
+  { id: 'hoje', icon: Swords, title: 'Treinar', detail: 'Missão diária' },
+  { id: 'laboratorio', icon: FlaskConical, title: 'Investigar', detail: 'Laboratório' },
+  { id: 'cenarios', icon: ScrollText, title: 'Corrigir', detail: 'Cenários de correção' },
+] as const
 
 /** Topo da página inicial: o Santuário do Conhecimento e a missão atual, com uma única ação principal.
  *  A cena fica atrás de um véu escuro e encolhe no celular para a ação aparecer logo.
@@ -82,7 +90,25 @@ export function SanctuaryHero() {
               Escolher outra área
             </Link>
           </div>
+          <span className="ml-auto text-xs tabular-nums text-muted-foreground">
+            <strong className="text-primary">{derived.summary.complete}</strong> de {CORE_MODULE_COUNT} módulos
+          </span>
         </div>
+        <nav aria-label="Atalhos de estudo" className="grid grid-cols-2 gap-px border-t border-[var(--line)] bg-[var(--line)] lg:grid-cols-4">
+          {atalhos.map(({ id, icon: Icon, title, detail }) => (
+            <Link
+              key={id}
+              to={`/?secao=${id}`}
+              className="group flex min-w-0 flex-col gap-2 bg-card p-4 hover:bg-[var(--tint-strong)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary sm:flex-row sm:items-center sm:gap-3 sm:px-6"
+            >
+              <Icon aria-hidden="true" className="size-5 shrink-0 text-primary" />
+              <span className="grid gap-1">
+                <strong className="text-sm group-hover:text-primary">{title}</strong>
+                <span className="text-xs text-muted-foreground">{detail}</span>
+              </span>
+            </Link>
+          ))}
+        </nav>
       </div>
     </section>
   )

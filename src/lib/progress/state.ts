@@ -283,6 +283,17 @@ export function cleanState(raw: unknown): StudyState {
       research: at(m, 'research') === true,
       practice: at(m, 'practice') === true,
       solved,
+      ...(Array.isArray(at(m, 'recall')) && {
+        recall: range(QUESTIONS_PER_MODULE).map(j => {
+          const item = at(at(m, 'recall'), j)
+          return {
+            errors: small(at(item, 'errors')),
+            pending: at(item, 'pending') === true,
+            due: solved[j] ? day(at(item, 'due')) : '',
+            step: solved[j] ? clampInt(at(item, 'step'), 0, 3) : 0,
+          }
+        }),
+      }),
       notes: str(at(m, 'notes')),
       researchNote: str(at(m, 'researchNote')),
       misses: range(QUESTIONS_PER_MODULE).map((j) => Math.min(LIMITS.misses, small(at(at(m, 'misses'), j)))),

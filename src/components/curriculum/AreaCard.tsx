@@ -18,7 +18,7 @@ export function AreaCard({ area, headingLevel: H = 'h3' }: { area: Area; heading
   const Icon = areaIcons[area.icon]
   const planned = r.subsTotal - r.subsAvailable
   return (
-    <li className="gx-panel gx-candle flex flex-col border p-4 sm:p-5">
+    <li className="gx-panel gx-candle min-w-0 flex flex-col border p-4 hover:border-primary focus-within:border-primary sm:p-5">
       <div className="flex items-start gap-3">
         <Crest area={area.id} icon={Icon} />
         <div className="min-w-0">
@@ -31,7 +31,7 @@ export function AreaCard({ area, headingLevel: H = 'h3' }: { area: Area; heading
           <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">{area.summary}</p>
         </div>
       </div>
-      <div className="mt-3">
+      <div className="mt-auto pt-5">
         {pct === null ? (
           <p className="text-xs text-muted-foreground">Nenhuma atividade obrigatória ainda: o progresso desta área começa quando houver conteúdo para concluir.</p>
         ) : (
@@ -46,8 +46,8 @@ export function AreaCard({ area, headingLevel: H = 'h3' }: { area: Area; heading
           {r.subsAvailable} de {r.subsTotal} submódulos com conteúdo{planned > 0 ? `, ${planned} planejados` : ''}
         </p>
       </div>
-      <div className="mt-auto pt-3">
-        <Link to={`/areas/${area.id}`} className="inline-flex items-center gap-1.5 text-sm font-medium text-primary underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+      <div className="mt-4 border-t border-[var(--line)] pt-1">
+        <Link to={`/areas/${area.id}`} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-primary underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
           Abrir a área <ArrowRight className="size-4" aria-hidden="true" />
           <span className="sr-only">: {area.title}</span>
         </Link>

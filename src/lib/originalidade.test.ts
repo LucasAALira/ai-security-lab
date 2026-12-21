@@ -44,7 +44,7 @@ function arquivos(dir: string, achados: string[] = []): string[] {
 }
 
 describe('originalidade da arte e dos textos', () => {
-  const lista = arquivos(RAIZ).filter((c) => !EXCECOES.some((e) => c.endsWith(e.replace('/', '/'))))
+  const lista = arquivos(RAIZ).filter((c) => !EXCECOES.some((e) => c.endsWith(join(...e.split('/')))))
 
   it('nenhum arquivo do site nomeia uma franquia', () => {
     const problemas: string[] = []
@@ -59,7 +59,7 @@ describe('originalidade da arte e dos textos', () => {
 
   it('a varredura cobre o site inteiro e a exceção continua existindo', () => {
     expect(lista.length).toBeGreaterThan(200)
-    expect(lista.some((c) => c.endsWith('components/gothic/KnightArt.tsx'))).toBe(true)
+    expect(lista.some((c) => c.endsWith(join('components', 'gothic', 'KnightArt.tsx')))).toBe(true)
     expect(readFileSync(join(RAIZ, 'pages/ReferencesPage.tsx'), 'utf8')).toContain('licens')
   })
 

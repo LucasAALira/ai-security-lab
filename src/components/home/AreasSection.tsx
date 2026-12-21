@@ -13,10 +13,10 @@ export function AreasSection() {
         id="areas-titulo"
         eyebrow="Arquivos"
         title="Escolha por onde começar"
-        description="Cada área guarda módulos e submódulos com aula e atividades. O progresso conta só o que já existe para concluir."
+        description="Escolha um tema para ver as aulas e praticar. A barra mostra seu avanço nas atividades obrigatórias disponíveis."
       />
       <div className="mt-4 grid gap-4">
-        <ul className="m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-4 p-0 md:grid-cols-2 min-[1151px]:grid-cols-3">
+        <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,19rem),1fr))] gap-4 p-0">
           {areas.map((a) => (
             <AreaCard key={a.id} area={a} />
           ))}

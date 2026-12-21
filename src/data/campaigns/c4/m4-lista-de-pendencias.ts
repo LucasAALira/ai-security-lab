@@ -104,7 +104,7 @@ export const listaDePendencias: MissionContent = {
       choices: ['Corrigir antes do lançamento', 'Compensar e agendar', 'Aceitar com registro'],
       rows: [
         { text: '1. Rota antiga sem autenticação nem limites, ainda publicada.', why: 'Qualquer pessoa cria e lê parcelamentos de qualquer cliente. É fácil retirar e o dano é direto: corrigir antes.' },
-        { text: '2. Chave do serviço de SMS no aplicativo.', why: 'Quem extrai o aplicativo envia SMS à custa da Brisa e pode abusar do serviço. Corrigir antes, movendo a chamada para o servidor e trocando a chave.' },
+        { text: '2. Chave do serviço de SMS no aplicativo.', why: 'Quem extrai o aplicativo envia SMS à custa da Brisa e pode abusar do serviço. Revogue a chave e guarde a nova em um cofre acessível apenas ao serviço de SMS.' },
         { text: '3. Painel interno sem segundo fator.', why: 'Atinge só pessoas internas, na rede da empresa. Compensa com monitoramento e agenda a correção.' },
         { text: '4. Registros com CPF completo por 5 anos.', why: 'É um risco de privacidade com acesso restrito. Compensa com mascaramento a curto prazo e agenda a redução do prazo.' },
         { text: '6. Dependência vulnerável em trecho não usado.', why: 'O trecho afetado não é chamado. Aceita com registro e reavalia na próxima atualização.' },
@@ -136,7 +136,7 @@ export const listaDePendencias: MissionContent = {
       mandatory: [0],
       controls: [
         { text: 'Retirar a rota antiga /v1 do gateway', cost: 2, covers: [0, 1], note: 'Obrigatório. Fecha de uma vez o acesso sem autenticação a parcelamentos e a dados de clientes.' },
-        { text: 'Mover a chamada ao serviço de SMS para o servidor e trocar a chave exposta', cost: 3, covers: [2], note: 'Impede o abuso do serviço pago. A chave antiga precisa ser revogada.' },
+        { text: 'Revogar a chave exposta e enviar SMS pelo servidor com uma nova chave em cofre', cost: 3, covers: [2], note: 'Só o serviço de SMS lê a chave no cofre. Ele autentica o usuário e limita envios por conta.' },
         { text: 'Segundo fator de autenticação no painel interno', cost: 3, covers: [3], note: 'Reduz o risco de uso indevido por contas internas comprometidas.' },
         { text: 'Mascarar o CPF nos registros e reduzir a guarda', cost: 2, covers: [1], note: 'Reduz o impacto de um vazamento de registros. Fica redundante depois da retirada da rota antiga, que já cobre o risco crítico.' },
         { text: 'Esconder detalhes técnicos nas mensagens de erro', cost: 1, covers: [], note: 'Boa prática e barata, mas não cobre nenhum risco crítico.' },

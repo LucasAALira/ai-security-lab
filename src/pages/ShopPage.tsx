@@ -16,6 +16,12 @@ import { useDocumentTitle } from '@/lib/use-document-title'
 import { cn } from '@/lib/utils'
 import { useProgress } from '@/state/ProgressProvider'
 
+const themeIcons = {
+  draconic: 'dragon-head', bloodcode: 'black-blade', silicon: 'key', library: 'spell-book',
+  ashes: 'burning-embers', eclipse: 'crown', abyss: 'locked-chest', sanctuary: 'ring',
+  dragon: 'chained-heart', cyber: 'venom-greatsword', arcane: 'crystal-ball',
+}
+
 function Price({ value, className }: { value: number; className?: string }) {
   return (
     <span className={cn('gx-price inline-flex items-center gap-1 text-sm font-semibold text-[var(--candle)] tabular-nums', className)}>
@@ -141,8 +147,8 @@ export function ShopPage() {
         <h2 id="loja-temas" className="mb-1 flex items-center gap-2 text-lg">
           <Palette className="size-5 text-primary" aria-hidden="true" /> Temas proibidos
         </h2>
-        <p className="mb-3 max-w-2xl text-sm text-muted-foreground">Todos os temas usam as mesmas linhas, vidro e chanfros; muda a luz. Temas comprados continuam seus para sempre.</p>
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <p className="mb-3 max-w-2xl text-sm text-muted-foreground">Veja as cores de cada tema antes de escolher. Os temas adquiridos ficam na sua coleção.</p>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,19rem),1fr))] gap-4">
           {THEMES.map((t) => {
             const price = themePrice(state, t.id, t.price)
             const owned = t.price === 0 || state.shop.owned.includes(t.id)
@@ -150,15 +156,17 @@ export function ShopPage() {
             return (
               <Card key={t.id} className={cn('gx-candle gap-3 p-4', active && 'border-[var(--line-hot)]')} data-selected={active ? 'true' : undefined}>
                 {/* A prévia usa o próprio tema, para mostrar as cores reais antes de comprar. */}
-                <div data-theme={t.id} className="theme-preview border border-[var(--line)] bg-background p-3 text-foreground" aria-hidden="true">
-                  <div className="flex justify-center py-1"><RelicArt icon="crown" className="!h-20 !w-20" /></div>
-                  <p className="font-display text-[12px] font-semibold tracking-[0.08em] text-[var(--heading)] uppercase">Título da página</p>
-                  <div className="gx-gauge my-2 h-2"><div className="gx-gauge-fill w-full" style={{ transform: 'translateX(-35%)' }} /></div>
-                  <span className="gx-btn gx-btn-plate inline-flex px-3 py-1.5 text-[11px]">Ação principal</span>
+                <div data-theme={t.id} className="forge-theme" aria-hidden="true">
+                  <img src={`${import.meta.env.BASE_URL}assets/relics/${themeIcons[t.id]}.svg`} alt="" />
+                  <div className="grid min-w-0 gap-3">
+                    <span className="font-display text-base font-bold">{t.name}</span>
+                    <div className="gx-gauge h-2"><div className="gx-gauge-fill w-2/3" /></div>
+                    <span className="gx-btn gx-btn-plate w-fit px-3 py-1 text-xs">Jornada</span>
+                  </div>
                 </div>
                 <div>
-                  <h3 className="text-[13px]">Tema {t.name}</h3>
-                  <p className="mt-1 text-xs text-muted-foreground">{t.description}</p>
+                  <h3 className="text-[13px]"><span className="sr-only">Tema {t.name}</span></h3>
+                  <p className="text-[13px] leading-relaxed text-muted-foreground">{t.description}</p>
                 </div>
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-2">
                   {owned ? <span className="text-xs text-muted-foreground">{t.price === 0 ? 'Gratuito' : 'Na sua coleção'}</span> : <Price value={price} />}

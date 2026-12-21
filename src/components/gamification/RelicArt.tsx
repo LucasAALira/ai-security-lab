@@ -1,28 +1,22 @@
 import { cn } from '@/lib/utils'
 
-/** Relíquia sobre um pedestal de luz holográfica: linhas vetoriais (projetor, feixes e anéis)
- *  sustentam a peça, que flutua. Arte original em public/assets/relics. Decorativa: o cartão
- *  ao redor dá o nome. A flutuação some com prefers-reduced-motion. */
+/** Arte decorativa em pixel art. O cartão identifica a peça. */
 export function RelicArt({ icon, tier = 'ouro', className }: { icon: string; tier?: string; className?: string }) {
   return (
     <span aria-hidden="true" className={cn(`relic-art tier-${tier}`, className)}>
-      <HoloPedestal />
-      <img src={`assets/relics/${icon}.svg`} alt="" className="relic-symbol" />
+      <StonePedestal />
+      <img src={`${import.meta.env.BASE_URL}assets/relics/${icon}.svg`} alt="" className="relic-symbol" />
     </span>
   )
 }
 
-/** Só o pedestal (para pôr sob outra peça, como um brasão de conquista). Use dentro de .relic-art. */
-export function HoloPedestal() {
+export function StonePedestal() {
   return (
-    <svg className="relic-pedestal" viewBox="0 0 100 110" preserveAspectRatio="xMidYMax meet" focusable="false">
-      <path className="relic-beam" d="M38 96 L20 30 H80 L62 96 Z" />
-      <path className="relic-line" d="M38 96 L22 34 M62 96 L78 34 M50 96 V30" />
-      <ellipse className="relic-ring is-far" cx="50" cy="44" rx="27" ry="5" />
-      <ellipse className="relic-ring" cx="50" cy="96" rx="22" ry="4.5" />
-      <ellipse className="relic-ring is-soft" cx="50" cy="96" rx="32" ry="7" />
-      <path className="relic-base" d="M26 100 H74 L68 108 H32 Z" />
-      <path className="relic-line" d="M32 104 H68" />
+    <svg className="relic-pedestal" viewBox="0 0 40 8" shapeRendering="crispEdges" focusable="false">
+      <path fill="#100e17" d="M4 0h32v3h-2v2h5v3H1V5h5V3H4z" />
+      <path fill="#655649" d="M5 1h30v2H5zM7 3h26v2H7zM2 6h36v1H2z" />
+      <path fill="#302b31" d="M8 3h24v2H8zM4 6h32v1H4z" />
+      <path fill="currentColor" d="M5 0h30v1H5zM7 3h2v2H7zM31 3h2v2h-2zM18 3h4v2h-4zM19 2h2v4h-2z" />
     </svg>
   )
 }

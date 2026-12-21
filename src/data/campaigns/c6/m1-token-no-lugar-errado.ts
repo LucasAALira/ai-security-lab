@@ -103,7 +103,7 @@ export const tokenNoLugarErrado: MissionContent = {
         { text: 'Preferência de tema escuro e idioma.', why: 'Não tem valor para um atacante. Pode ficar em armazenamento comum.' },
         { text: 'Senha da pessoa, para "lembrar o login".', why: 'Não deve ficar no aparelho: o token cumpre esse papel. Guardar a senha amplia o dano de qualquer vazamento.' },
         { text: 'Resultado de exame em PDF, para ver sem internet.', why: 'É dado de saúde. Se o recurso offline for necessário, fica protegido e com prazo; se não for, não fica. As duas respostas são defensáveis.' },
-        { text: 'Chave de API de um serviço pago usado pelo aplicativo.', why: 'Não deve ficar no aplicativo: qualquer pessoa que o extraia obtém a chave. A chamada ao serviço passa pelo servidor.' },
+        { text: 'Chave de API de um serviço pago usado pelo aplicativo.', why: 'Não deve ficar no aplicativo: qualquer pessoa que o extraia obtém a chave. A chave de serviço fica em um cofre de segredos lido pelo servidor. O aplicativo usa sua própria sessão para pedir a operação.' },
         { text: 'CPF completo, usado só para exibir na tela de perfil.', why: 'Não precisa ficar no aparelho: pode ser buscado do servidor quando a tela abre, ou exibido parcialmente.' },
       ],
       accept: [[0], [1], [2], [0, 2], [2], [2]],

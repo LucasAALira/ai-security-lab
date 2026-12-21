@@ -104,7 +104,7 @@ export const chaveNoPacote: MissionContent = {
       prompt: 'São 23h. Escolha a resposta para as próximas duas horas.',
       options: [
         {
-          text: 'Emitir uma chave nova, colocá-la em uso no backend e revogar a antiga em seguida; investigar os registros desde 12/10; e só depois tratar do repositório e da versão publicada.',
+          text: 'Salvar a nova chave em um cofre de segredos, ativá-la no backend e revogar a antiga imediatamente após a troca. Investigar os registros desde 12/10 e depois corrigir o repositório e a versão publicada.',
           quality: 'best',
           flags: ['girou', 'investigou'],
           feedback: 'Encerra o acesso primeiro, que é o único passo que para o vazamento, e investiga a janela inteira antes de qualquer limpeza.',
@@ -145,7 +145,7 @@ export const chaveNoPacote: MissionContent = {
       title: 'A correção da origem',
       prompt: 'Depois da contenção, ordene o que corrige a causa.',
       items: [
-        { text: 'Mover o envio de SMS para uma rota do backend, autenticada pela sessão do usuário', why: 'Tira o segredo do artefato distribuído: sem chave no pacote, não há o que extrair.' },
+        { text: 'Mover o envio de SMS para uma rota do backend, autenticada pela sessão do usuário', why: 'Apenas o serviço de SMS lê a nova chave no cofre. A sessão identifica quem solicitou o envio.' },
         { text: 'Remover a substituição da chave do fluxo de build', why: 'Enquanto a build injetar o valor, toda versão nova volta a carregá-lo.' },
         { text: 'Varrer histórico, imagens e artefatos publicados em busca do mesmo padrão', why: 'O mesmo valor costuma ter deixado cópias em outros lugares, que continuam expostas.' },
         { text: 'Acrescentar ao pipeline uma verificação que falhe a publicação quando o pacote contiver padrões de credencial', why: 'É o que impede o próximo caso, inclusive com uma chave diferente e um time diferente.' },

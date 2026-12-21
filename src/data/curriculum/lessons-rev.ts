@@ -329,7 +329,7 @@ export const revLessons: Record<string, Lesson> = {
     concept: [
       'Ferramentas de build substituem variáveis de ambiente por **texto literal** no pacote gerado. Qualquer prefixo público (`NEXT_PUBLIC_`, `VITE_`, `REACT_APP_`) deixa isso explícito, mas a regra vale para qualquer variável embutida: se foi para o bundle, está publicada.',
       'Os {{sourcemap|source maps}} multiplicam o problema. Publicados junto do pacote, devolvem a estrutura do projeto, os nomes originais e, muitas vezes, trechos inteiros do código-fonte — inclusive comentários que explicam onde ficam as coisas.',
-      'A correção não é esconder melhor. Chaves de serviço com permissão ampla **não vão para o cliente**: o navegador chama uma rota sua, e o servidor guarda a credencial, aplica autorização por usuário e impõe limites. Quando o provedor oferece chave pública e chave de serviço, o cliente só pode receber a pública, e as permissões dela precisam ser verificadas no painel do provedor, não presumidas.',
+      'A correção não é esconder melhor. Chaves de serviço com permissão ampla **não vão para o cliente**: o navegador chama uma rota sua, e o servidor lê a credencial em um cofre de segredos, aplica autorização por usuário e impõe limites. Revogue a chave publicada antes de distribuir a correção. Quando o provedor oferece chave pública e chave de serviço, o cliente só pode receber a pública, e as permissões dela precisam ser verificadas no painel do provedor, não presumidas.',
     ],
     example: {
       title: 'A mesma função, dos dois lados da fronteira',
@@ -353,7 +353,7 @@ export const revLessons: Record<string, Lesson> = {
     review: [
       { front: 'O que acontece com uma variável de build no pacote gerado?', back: 'Ela vira texto literal: quem baixa o pacote lê o valor.' },
       { front: 'Por que source maps em produção são um problema?', back: 'Porque devolvem estrutura, nomes originais e trechos do código-fonte.' },
-      { front: 'Qual é a correção para uma chave de serviço no frontend?', back: 'Tirar a chave do cliente: o navegador chama uma rota própria e o servidor guarda a credencial e autoriza por usuário.' },
+      { front: 'Qual é a correção para uma chave de serviço no frontend?', back: 'Revogue a chave exposta e guarde a nova em um cofre de segredos. O navegador chama uma rota do servidor, que autoriza o usuário e lê a chave no cofre.' },
     ],
     refs: [{ framework: 'cwe', id: 'CWE-798' }, { framework: 'owasp-top10', id: 'A01' }, { framework: 'cwe', id: 'CWE-312' }],
   },

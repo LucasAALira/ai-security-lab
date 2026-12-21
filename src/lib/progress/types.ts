@@ -4,7 +4,15 @@ import type { EVENT_KINDS } from './constants'
 
 /** Estado salvo no navegador. Campos novos são opcionais no armazenamento e preenchidos por `cleanState`. */
 
+export interface Recall {
+  errors: number
+  pending: boolean
+  due: string
+  step: number
+}
+
 export interface ModuleState {
+  recall?: Recall[]
   reads: boolean[]
   research: boolean
   practice: boolean
